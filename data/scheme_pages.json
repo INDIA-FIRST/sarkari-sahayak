@@ -1,0 +1,362 @@
+{
+ "_note": "Generated from site/index.html. app_text is what the app tells users; the watcher compares it with each official page weekly. If you edit a scheme in index.html, edit its app_text here too.",
+ "schemes": [
+  {
+   "id": "ayushman-bharat-for-seniors-vay-vandana-",
+   "scope": "central",
+   "name": "Ayushman Bharat for seniors (Vay Vandana card)",
+   "url": "https://beneficiary.nha.gov.in/",
+   "app_text": "Free hospital treatment up to ₹5 lakh a year, whatever your income. Eligibility: Everyone aged 70 or above, by the age on Aadhaar. Aadhaar e-KYC needed."
+  },
+  {
+   "id": "ayushman-bharat-pm-jay",
+   "scope": "central",
+   "name": "Ayushman Bharat PM-JAY",
+   "url": "https://beneficiary.nha.gov.in/",
+   "app_text": "Free hospital treatment up to ₹5 lakh per family a year. Eligibility: For poor and vulnerable families on the SECC 2011 or state lists. Search your name on the site."
+  },
+  {
+   "id": "pm-kisan",
+   "scope": "central",
+   "name": "PM-KISAN",
+   "url": "https://pmkisan.gov.in/",
+   "app_text": "₹6,000 a year, paid as three ₹2,000 instalments into your bank. Eligibility: Land-owning farmer families. Not for income-tax payers, most government employees, or pensioners getting ₹10,000+ a month. e-KYC needed."
+  },
+  {
+   "id": "pm-kisan-maandhan-farmer-pension",
+   "scope": "central",
+   "name": "PM Kisan Maandhan (farmer pension)",
+   "url": "https://maandhan.in/",
+   "app_text": "₹3,000 a month pension from age 60. You pay ₹55–200 a month and the government matches it. Eligibility: Small and marginal farmers with up to 2 hectares, joining at age 18–40. Not for those already in NPS, ESIC or EPF."
+  },
+  {
+   "id": "kisan-credit-card",
+   "scope": "central",
+   "name": "Kisan Credit Card",
+   "url": "https://pmkisan.gov.in/",
+   "app_text": "Crop and farm loans at low, subsidised interest from your bank. Eligibility: Farmers, including those in animal husbandry and fisheries. Apply at your bank branch."
+  },
+  {
+   "id": "pm-fasal-bima-crop-insurance",
+   "scope": "central",
+   "name": "PM Fasal Bima (crop insurance)",
+   "url": "https://pmfby.gov.in/",
+   "app_text": "Low-premium insurance for crop loss from drought, flood, pests and other natural causes. Eligibility: Farmers growing notified crops in notified areas, including tenant farmers."
+  },
+  {
+   "id": "pm-jeevan-jyoti-bima-life-cover",
+   "scope": "central",
+   "name": "PM Jeevan Jyoti Bima (life cover)",
+   "url": "https://jansuraksha.gov.in/",
+   "app_text": "₹2 lakh life insurance for ₹436 a year, auto-debited from your account. Eligibility: Age 18–50 with a bank or post office savings account. Cover continues to age 55."
+  },
+  {
+   "id": "pm-suraksha-bima-accident-cover",
+   "scope": "central",
+   "name": "PM Suraksha Bima (accident cover)",
+   "url": "https://jansuraksha.gov.in/",
+   "app_text": "₹2 lakh accident insurance for just ₹20 a year. Eligibility: Age 18–70 with a bank or post office savings account."
+  },
+  {
+   "id": "atal-pension-yojana",
+   "scope": "central",
+   "name": "Atal Pension Yojana",
+   "url": "https://www.myscheme.gov.in/schemes/apy",
+   "app_text": "Guaranteed pension of ₹1,000–5,000 a month from age 60. Eligibility: Join at age 18–40 with a savings account. Not for anyone who is or has been an income-tax payer."
+  },
+  {
+   "id": "pm-shram-yogi-maandhan-worker-pension",
+   "scope": "central",
+   "name": "PM Shram Yogi Maandhan (worker pension)",
+   "url": "https://maandhan.in/",
+   "app_text": "₹3,000 a month pension from age 60. Contributions start at ₹55 a month, matched by the government. Eligibility: Unorganised workers aged 18–40 earning ₹15,000 a month or less. Not in EPF, ESIC or NPS, and not a taxpayer."
+  },
+  {
+   "id": "e-shram-card",
+   "scope": "central",
+   "name": "e-Shram card",
+   "url": "https://eshram.gov.in/",
+   "app_text": "A free worker ID (UAN) that links you to welfare schemes for workers. Eligibility: Unorganised workers aged 16–59, including farm and gig workers. Not in EPFO or ESIC, and not a taxpayer."
+  },
+  {
+   "id": "pm-mudra-loan",
+   "scope": "central",
+   "name": "PM Mudra loan",
+   "url": "https://www.jansamarth.in/",
+   "app_text": "Business loans without collateral: Shishu up to ₹50,000, Kishore up to ₹5 lakh, Tarun up to ₹10 lakh, Tarun Plus up to ₹20 lakh. Eligibility: Small non-farm businesses in trade, manufacturing or services, plus dairy, poultry and similar. Tarun Plus is for those who repaid a Tarun loan."
+  },
+  {
+   "id": "stand-up-india",
+   "scope": "central",
+   "name": "Stand-Up India",
+   "url": "https://www.standupmitra.in/",
+   "app_text": "Bank loan of ₹10 lakh to ₹1 crore to start a new enterprise. Eligibility: SC/ST or women entrepreneurs aged 18+, for a first-time (greenfield) venture."
+  },
+  {
+   "id": "pm-vishwakarma",
+   "scope": "central",
+   "name": "PM Vishwakarma",
+   "url": "https://pmvishwakarma.gov.in/",
+   "app_text": "Toolkit grant up to ₹15,000, training with ₹500 a day stipend, and loans up to ₹3 lakh at 5% interest. Eligibility: Artisans aged 18+ in one of 18 traditional trades: carpenter, blacksmith, potter, tailor, cobbler, barber, mason and more."
+  },
+  {
+   "id": "pm-svanidhi-street-vendor-loan",
+   "scope": "central",
+   "name": "PM SVANidhi (street vendor loan)",
+   "url": "https://pmsvanidhi.mohua.gov.in/",
+   "app_text": "Loans of ₹15,000, then ₹25,000, then ₹50,000, plus a UPI credit card after you repay the second loan. Eligibility: Street vendors with a vending certificate, ID card or recommendation letter from the town body. Being extended to census towns and peri-urban areas."
+  },
+  {
+   "id": "pm-internship-scheme",
+   "scope": "central",
+   "name": "PM Internship Scheme",
+   "url": "https://pminternship.mca.gov.in/",
+   "app_text": "Paid internship at a top company: ₹9,000 a month plus a ₹6,000 one-time grant, for 6–9 months. Eligibility: Age 18–25, not in a full-time job, family income under ₹12 lakh, no permanent government employee in the family. Final-year students can apply. IIT/IIM graduates and some professional degrees are excluded."
+  },
+  {
+   "id": "pm-surya-ghar-rooftop-solar",
+   "scope": "central",
+   "name": "PM Surya Ghar (rooftop solar)",
+   "url": "https://pmsuryaghar.gov.in/",
+   "app_text": "Subsidy of ₹30,000–78,000 on rooftop solar and up to 300 units of free power a month. Eligibility: Households that own a house with a suitable roof and a valid electricity connection. Install through a listed vendor."
+  },
+  {
+   "id": "pm-awas-yojana-urban-2-0",
+   "scope": "central",
+   "name": "PM Awas Yojana – Urban 2.0",
+   "url": "https://pmay-urban.gov.in/",
+   "app_text": "Up to ₹2.5 lakh to build or buy a home, or an interest subsidy on a home loan. Eligibility: Urban families with no pucca house anywhere in India. Income up to ₹9 lakh: EWS up to ₹3 lakh, LIG ₹3–6 lakh, MIG ₹6–9 lakh."
+  },
+  {
+   "id": "pm-awas-yojana-gramin",
+   "scope": "central",
+   "name": "PM Awas Yojana – Gramin",
+   "url": "https://pmayg.nic.in/",
+   "app_text": "Help to build a pucca house: ₹1.2 lakh in the plains, ₹1.3 lakh in hilly and North-East states. Eligibility: Rural families without a pucca house, chosen through the Awaas+ survey and gram sabha. Ask your panchayat."
+  },
+  {
+   "id": "pm-matru-vandana-maternity-benefit",
+   "scope": "central",
+   "name": "PM Matru Vandana (maternity benefit)",
+   "url": "https://pmmvy.wcd.gov.in/",
+   "app_text": "₹5,000 for the first child in two instalments, and ₹6,000 if the second child is a girl. Eligibility: Pregnant women and new mothers. Register at your Anganwadi centre or online."
+  },
+  {
+   "id": "sukanya-samriddhi-girl-child-savings",
+   "scope": "central",
+   "name": "Sukanya Samriddhi (girl child savings)",
+   "url": "https://www.indiapost.gov.in/",
+   "app_text": "Tax-free savings for your daughter at 8.2% interest (Oct–Dec 2026). Deposit from ₹250 a year. Eligibility: For a girl below 10 years. Open at a post office or bank, for up to two daughters."
+  },
+  {
+   "id": "pm-ujjwala-free-lpg-connection",
+   "scope": "central",
+   "name": "PM Ujjwala (free LPG connection)",
+   "url": "https://www.pmuy.gov.in/",
+   "app_text": "A free, deposit-free LPG connection in the woman's name. Eligibility: An adult woman from a poor household with no LPG connection at home."
+  },
+  {
+   "id": "national-scholarship-portal",
+   "scope": "central",
+   "name": "National Scholarship Portal",
+   "url": "https://scholarships.gov.in/",
+   "app_text": "Central and state scholarships for school and college students. Eligibility: Depends on your class, category and family income. The portal lists what you can apply for."
+  },
+  {
+   "id": "as-orunodoi",
+   "scope": "AS",
+   "name": "Orunodoi",
+   "url": "https://orunodoi.assam.gov.in/",
+   "app_text": "₹1,250 a month paid to the woman of an eligible poor family, on the 10th of each month. Eligibility: Economically weak families selected by the state. Check status on the Orunodoi portal."
+  },
+  {
+   "id": "as-nijut-moina",
+   "scope": "AS",
+   "name": "Nijut Moina",
+   "url": "https://cm.assam.gov.in/schemes",
+   "app_text": "Monthly support for girl students in higher education, to keep girls studying and prevent child marriage. Eligibility: Girl students in Class 11 onwards, degree and PG. From 2026 also polytechnic and integrated PG students."
+  },
+  {
+   "id": "as-nijut-babu",
+   "scope": "AS",
+   "name": "Nijut Babu",
+   "url": "https://cm.assam.gov.in/schemes",
+   "app_text": "Monthly support for male students in UG and PG courses. Eligibility: Boys from economically weaker families in undergraduate or postgraduate study."
+  },
+  {
+   "id": "up-mukhyamantri-kanya-sumangala",
+   "scope": "UP",
+   "name": "Mukhyamantri Kanya Sumangala",
+   "url": "https://mksy.up.gov.in/",
+   "app_text": "₹25,000 for a daughter, paid in 6 stages from birth to graduation. Eligibility: Girls in UP from families earning up to ₹3 lakh a year."
+  },
+  {
+   "id": "br-mukhyamantri-mahila-rojgar-yojana",
+   "scope": "BR",
+   "name": "Mukhyamantri Mahila Rojgar Yojana",
+   "url": "https://state.bihar.gov.in/",
+   "app_text": "₹10,000 to one woman per family to start a business, then up to ₹2 lakh more if the business runs well. Eligibility: One woman from each family in Bihar."
+  },
+  {
+   "id": "br-mukhyamantri-udyami-yojana",
+   "scope": "BR",
+   "name": "Mukhyamantri Udyami Yojana",
+   "url": "https://udyami.bihar.gov.in/",
+   "app_text": "Up to ₹10 lakh to start a business: half as a grant, half as a loan. Eligibility: Young entrepreneurs in Bihar starting a new unit. Applications open in rounds."
+  },
+  {
+   "id": "mh-majhi-ladki-bahin",
+   "scope": "MH",
+   "name": "Majhi Ladki Bahin",
+   "url": "https://ladakibahin.maharashtra.gov.in/",
+   "app_text": "₹1,500 a month to eligible women. Those already getting ₹1,000 under Namo Shetkari get ₹500. Eligibility: Women aged 21–65, family income below ₹2.5 lakh. Yearly e-KYC is required."
+  },
+  {
+   "id": "wb-annapurna-yojana",
+   "scope": "WB",
+   "name": "Annapurna Yojana",
+   "url": "https://wb.gov.in/",
+   "app_text": "₹3,000 a month to eligible women. It replaced Lakshmir Bhandar from 1 June 2026. Eligibility: Women from eligible households, with revised criteria. Check the state portal."
+  },
+  {
+   "id": "tn-kalaignar-magalir-urimai-thogai",
+   "scope": "TN",
+   "name": "Kalaignar Magalir Urimai Thogai",
+   "url": "https://kmut.tn.gov.in/",
+   "app_text": "₹1,000 a month to women heads of households. The new government is continuing it while it reviews the scheme. Eligibility: Eligible women heads of families in Tamil Nadu."
+  },
+  {
+   "id": "mp-mukhyamantri-ladli-behna",
+   "scope": "MP",
+   "name": "Mukhyamantri Ladli Behna",
+   "url": "https://cmladlibahna.mp.gov.in/",
+   "app_text": "₹1,500 a month to eligible women. Eligibility: Women aged 21–60 in Madhya Pradesh who meet the scheme rules."
+  },
+  {
+   "id": "ka-gruha-lakshmi",
+   "scope": "KA",
+   "name": "Gruha Lakshmi",
+   "url": "https://sevasindhugs.karnataka.gov.in/",
+   "app_text": "₹2,000 a month to the woman head of the family. Eligibility: Woman head of a family with a Karnataka ration card. Re-verification started in August 2026."
+  },
+  {
+   "id": "ka-shakti-free-bus-travel",
+   "scope": "KA",
+   "name": "Shakti (free bus travel)",
+   "url": "https://www.karnataka.gov.in/",
+   "app_text": "Free travel for women in state government buses. Eligibility: All women in Karnataka. No registration needed."
+  },
+  {
+   "id": "ka-yuva-nidhi",
+   "scope": "KA",
+   "name": "Yuva Nidhi",
+   "url": "https://sevasindhugs.karnataka.gov.in/",
+   "app_text": "₹3,000 a month for unemployed graduates, ₹1,500 for diploma holders, for up to 2 years. Eligibility: Unemployed graduates and diploma holders in Karnataka."
+  },
+  {
+   "id": "ka-gruha-jyothi",
+   "scope": "KA",
+   "name": "Gruha Jyothi",
+   "url": "https://sevasindhugs.karnataka.gov.in/",
+   "app_text": "Free electricity up to 200 units a month. Eligibility: Households in Karnataka, based on past average use."
+  },
+  {
+   "id": "ka-anna-bhagya",
+   "scope": "KA",
+   "name": "Anna Bhagya",
+   "url": "https://ahara.karnataka.gov.in/",
+   "app_text": "10 kg free rice per person a month (or cash if rice isn't available). Eligibility: BPL ration card families."
+  },
+  {
+   "id": "rj-lado-protsahan-yojana",
+   "scope": "RJ",
+   "name": "Lado Protsahan Yojana",
+   "url": "https://rajasthan.gov.in/",
+   "app_text": "Up to ₹1.5 lakh for a daughter in 7 instalments from birth onwards. Rajshree Yojana was merged into it in 2026. Eligibility: Girls born in Rajasthan in a government or approved hospital, to eligible families."
+  },
+  {
+   "id": "rj-mukhyamantri-ayushman-arogya-maa",
+   "scope": "RJ",
+   "name": "Mukhyamantri Ayushman Arogya (MAA)",
+   "url": "https://rajasthan.gov.in/",
+   "app_text": "Cashless health cover of up to ₹25 lakh per family a year at listed hospitals. Eligibility: Free for NFSA and other eligible families; others can join by paying a premium."
+  },
+  {
+   "id": "od-subhadra-yojana",
+   "scope": "OD",
+   "name": "Subhadra Yojana",
+   "url": "https://subhadra.odisha.gov.in/",
+   "app_text": "₹10,000 a year in two ₹5,000 instalments, for 5 years. Eligibility: Women aged 21–60 in Odisha with family income up to ₹2.5 lakh."
+  },
+  {
+   "id": "kl-social-security-pension",
+   "scope": "KL",
+   "name": "Social security pension",
+   "url": "https://welfarepension.lsgkerala.gov.in/",
+   "app_text": "Monthly welfare pension, raised to ₹2,000 in 2026. The new government has promised more but not given a date. Eligibility: Elderly, widows, people with disabilities and other eligible groups."
+  },
+  {
+   "id": "kl-sthree-suraksha-pension",
+   "scope": "KL",
+   "name": "Sthree Suraksha pension",
+   "url": "https://kerala.gov.in/",
+   "app_text": "₹1,000 a month. Whether it continues is under review by the new government. Eligibility: Women aged 35–60 from poor families who get no other welfare pension."
+  },
+  {
+   "id": "tg-rythu-bharosa",
+   "scope": "TG",
+   "name": "Rythu Bharosa",
+   "url": "https://www.telangana.gov.in/",
+   "app_text": "₹12,000 per acre a year for farmers, paid as ₹6,000 per season. Eligibility: Farmers whose cultivable land is in the Bhu Bharati records. Payments have been released in phases."
+  },
+  {
+   "id": "tg-mahalakshmi",
+   "scope": "TG",
+   "name": "Mahalakshmi",
+   "url": "https://www.telangana.gov.in/",
+   "app_text": "Free bus travel for women and girls in state buses, and LPG cylinders at ₹500. Eligibility: Women in Telangana. LPG subsidy for eligible households."
+  },
+  {
+   "id": "ap-talliki-vandanam",
+   "scope": "AP",
+   "name": "Talliki Vandanam",
+   "url": "https://www.ap.gov.in/",
+   "app_text": "₹15,000 a year for every school-going child, paid to the mother. Eligibility: Mothers or guardians of eligible students up to intermediate."
+  },
+  {
+   "id": "ap-annadata-sukhibhava",
+   "scope": "AP",
+   "name": "Annadata Sukhibhava",
+   "url": "https://www.ap.gov.in/",
+   "app_text": "₹20,000 a year for farmers, including the ₹6,000 from PM-KISAN. Eligibility: Eligible land-owning farmers in Andhra Pradesh."
+  },
+  {
+   "id": "dl-delhi-lakshmi-yojana",
+   "scope": "DL",
+   "name": "Delhi Lakshmi Yojana",
+   "url": "https://dly.delhi.gov.in/",
+   "app_text": "₹2,500 a month for women from economically weaker families. Formerly called Mahila Samriddhi Yojana. Eligibility: Low-income women in Delhi. Online registration opened in August 2026."
+  },
+  {
+   "id": "jh-mukhyamantri-maiya-samman",
+   "scope": "JH",
+   "name": "Mukhyamantri Maiya Samman",
+   "url": "https://mmmsy.jharkhand.gov.in/",
+   "app_text": "₹2,500 a month to eligible women. Eligibility: Women aged 18–50 from families with a Jharkhand ration card."
+  },
+  {
+   "id": "cg-mahtari-vandan-yojana",
+   "scope": "CG",
+   "name": "Mahtari Vandan Yojana",
+   "url": "https://mahtarivandan.cgstate.gov.in/",
+   "app_text": "₹1,000 a month to eligible women. Eligibility: Married women aged 21+ in Chhattisgarh, including widowed, divorced and abandoned women."
+  },
+  {
+   "id": "hr-deen-dayal-lado-lakshmi",
+   "scope": "HR",
+   "name": "Deen Dayal Lado Lakshmi",
+   "url": "https://wcdhry.gov.in/",
+   "app_text": "₹2,100 a month to eligible women. Under 2026 rules, part may be kept as a savings deposit. Eligibility: Women aged 23+ living in Haryana who meet the income rules."
+  }
+ ]
+}

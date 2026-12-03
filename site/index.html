@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarkari Sahayak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+/*
+VOICE: plain, warm, trustworthy, like a helpful clerk at the counter
+IDEA: a government passbook: each matching scheme is a stamped entry
+PICTURE: the live result column, with a big count and stamped scheme entries
+COLOUR and TYPE: India Post blue #1d3f9a leads, saffron #f08c00 accent, white ground; Mukta (Devanagari + Latin)
+LAYOUT: questions left, passbook right (sticky); stacks under 860px: title, questions, results
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1226);--ink:light-dark(#141a2e,#e9ecf7);--mute:light-dark(#5a6178,#a3aac2);
+--blue:light-dark(#1d3f9a,#7d9bff);--blueBg:light-dark(#1d3f9a,#16246a);--saff:#f08c00;
+--line:light-dark(#dfe3ee,#2a3358);--card:light-dark(#f5f7fc,#141b38);--chip:light-dark(#ffffff,#0f1530);
+--yes:light-dark(#0b6b3a,#5fd39a);--chk:light-dark(#9a5a00,#ffc266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blueBg);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) clamp(20px,3vw,32px)}
+.top{max-width:1240px;margin:auto;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance;max-width:22ch}
+header p{margin:0;opacity:.9;max-width:60ch}
+.lang{display:flex;border:2px solid #fff;border-radius:999px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;padding:8px 16px;min-height:28px;font-weight:600;color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:#1d3f9a}
+.lang button:focus-visible{outline:3px solid var(--saff)}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:start}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:800;font-size:19px;margin-bottom:8px;padding:0}
+.hint{color:var(--mute);font-size:14px;margin:-4px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--chip);cursor:pointer;font-weight:600;font-size:15px}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1226)}
+.chips input:focus-visible+span{outline:3px solid var(--saff);outline-offset:2px}
+.age{display:flex;align-items:center;gap:12px}
+.age input{width:110px;font:inherit;font-size:20px;font-weight:800;padding:8px 12px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink)}
+.age input:focus-visible{outline:3px solid var(--saff)}
+.book{position:sticky;top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.count{background:var(--blueBg);color:#fff;padding:20px 22px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.count b{font-size:clamp(48px,7vw,72px);line-height:1;font-weight:800;color:var(--saff)}
+.count span{font-size:18px;font-weight:600;max-width:24ch;line-height:1.25}
+.tabs{display:flex;gap:6px;padding:12px 14px 0;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;border-radius:999px;font-weight:600;font-size:14px;border:1.5px solid var(--line)}
+.tabs button[aria-pressed=true]{border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--saff)}
+#list{list-style:none;margin:0;padding:12px 14px 4px;display:grid;gap:12px;max-height:calc(100vh - 260px);overflow:auto}
+.entry{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px 14px;position:relative}
+.entry h3{margin:0 92px 4px 0;font-size:18px;line-height:1.25}
+.stamp{position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;padding:3px 8px;border:2px solid currentColor;border-radius:6px;transform:rotate(-4deg);white-space:nowrap}
+.stamp.yes{color:var(--yes)}.stamp.check{color:var(--chk)}
+.ben{margin:0 0 6px;font-weight:600}
+.who{margin:0 0 8px;color:var(--mute);font-size:14.5px}
+.entry a{color:var(--blue);font-weight:800;text-decoration:none;display:inline-flex;min-height:36px;align-items:center}
+.entry a:hover{text-decoration:underline}
+.empty{padding:28px 16px;text-align:center;color:var(--mute)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;padding:10px 14px 16px}
+.btn{all:unset;cursor:pointer;background:var(--saff);color:#1a1200;font-weight:800;padding:10px 18px;min-height:24px;border-radius:12px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#msg{font-size:14px;color:var(--yes);align-self:center}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+.warn{border-left:4px solid var(--saff);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);margin-bottom:10px}
+nav.tabsTop{background:var(--blueBg);padding:0 max(5vw,16px);position:sticky;top:0;z-index:6}
+nav.tabsTop div{max-width:1240px;margin:auto;display:flex;gap:4px;overflow-x:auto}
+nav.tabsTop a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;border-bottom:4px solid transparent;opacity:.85;white-space:nowrap}
+nav.tabsTop a[aria-current=page]{border-color:var(--saff);opacity:1}
+nav.tabsTop a:focus-visible{outline:3px solid var(--saff)}
+.view[hidden]{display:none}
+select{font:inherit;font-size:16px;font-weight:600;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);width:min(100%,360px)}
+select:focus-visible{outline:3px solid var(--saff)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--saff);color:#1a1200;margin-bottom:4px}
+.stateNote{margin:8px 14px 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1.5px dashed var(--line);font-size:14.5px}
+.stateNote a{color:var(--blue);font-weight:800}
+.exams{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.exams h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
+.stamped{color:var(--mute);margin:0 0 16px}
+.catf{margin-bottom:12px}.cl{font-size:12.5px;font-weight:800;color:var(--mute)}
+.find{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.find input{font:inherit;font-size:16px;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);flex:1 1 260px}
+.find input:focus-visible{outline:3px solid var(--saff)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;list-style:none;margin:0 0 28px;padding:0}
+.ex{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.ex h3{margin:0;font-size:18px;line-height:1.25}
+.ex .when{font-weight:800;color:var(--blue)}
+.ex p{margin:0;color:var(--mute);font-size:14.5px}
+.ex a{color:var(--blue);font-weight:800;text-decoration:none;margin-top:auto;min-height:36px;display:inline-flex;align-items:center}
+.pill{align-self:flex-start;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;border:2px solid currentColor}
+.pill.open,.pill.out{color:var(--yes)}.pill.soon{color:var(--chk)}
+.sub{font-size:20px;margin:6px 0 10px}
+.dir{columns:2 260px;list-style:none;padding:0;margin:0}
+.dir li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line)}
+.dir a{color:var(--blue);font-weight:600;text-decoration:none}
+.bar{display:none}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.book{position:static;scroll-margin-top:12px}#list{max-height:none}
+.bar{display:flex;position:sticky;bottom:0;z-index:5;align-items:center;justify-content:space-between;gap:12px;background:var(--blueBg);color:#fff;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+.bar b{font-size:26px;color:var(--saff);margin-right:6px}.bar.hide{display:none}}
+@media(prefers-reduced-motion:no-preference){.entry{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1 data-t="title">Government schemes, jobs and exam updates</h1>
+      <p data-t="sub">Answer a few quick questions. Your list updates as you go. Nothing you enter leaves this page.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+    </div>
+  </div>
+</header>
+<nav class="tabsTop" aria-label="Sections"><div>
+  <a href="#schemes" data-v="schemes" data-t="tSchemes">Schemes</a>
+  <a href="#jobs" data-v="jobs" data-t="tJobs">Jobs</a>
+  <a href="#results" data-v="results" data-t="tResults">Results</a>
+  <a href="#admit" data-v="admit" data-t="tAdmit">Admit cards</a>
+</div></nav>
+
+<div class="view" id="v-schemes">
+<main>
+  <form id="f" autocomplete="off">
+    <fieldset>
+      <legend><label for="state" data-t="qState">Your state</label></legend>
+      <select id="state" name="state"></select>
+    </fieldset>
+    <fieldset>
+      <legend data-t="qAge">Your age</legend>
+      <div class="age"><input id="age" type="number" inputmode="numeric" min="0" max="110" value="30" aria-labelledby="ageL"><span id="ageL" data-t="years">years</span></div>
+    </fieldset>
+    <fieldset><legend data-t="qGender">You are</legend><div class="chips" data-name="gender" data-type="radio"></div></fieldset>
+    <fieldset><legend data-t="qArea">You live in</legend><div class="chips" data-name="area" data-type="radio"></div></fieldset>
+    <fieldset><legend data-t="qCat">Social category</legend><div class="chips" data-name="cat" data-type="radio"></div></fieldset>
+    <fieldset><legend data-t="qInc">Family income per year</legend><div class="chips" data-name="inc" data-type="radio"></div></fieldset>
+    <fieldset><legend data-t="qTax">Have you ever paid income tax?</legend><div class="chips" data-name="tax" data-type="radio"></div></fieldset>
+    <fieldset><legend data-t="qWork">Your work</legend><p class="hint" data-t="multi">Pick all that apply</p><div class="chips" data-name="work" data-type="checkbox"></div></fieldset>
+    <fieldset><legend data-t="qExtra">Your situation</legend><p class="hint" data-t="multi">Pick all that apply</p><div class="chips" data-name="extra" data-type="checkbox"></div></fieldset>
+  </form>
+
+  <section class="book" aria-live="polite">
+    <div class="count"><b id="n">0</b><span id="nLabel">schemes you may qualify for</span></div>
+    <div class="tabs" role="group" aria-label="Filter">
+      <button type="button" data-f="all" aria-pressed="true" data-t="fAll">All</button>
+      <button type="button" data-f="yes" aria-pressed="false" data-t="fYes">Likely eligible</button>
+      <button type="button" data-f="check" aria-pressed="false" data-t="fChk">Worth checking</button>
+    </div>
+    <div id="stateNote"></div>
+    <ul id="list"></ul>
+    <div class="actions">
+      <button type="button" class="btn" id="copy" data-t="copy">Copy my list</button>
+      <button type="button" class="btn ghost" id="reset" data-t="reset">Start again</button>
+      <span id="msg" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar"><span><b id="n2">0</b><span id="n2Label">schemes found</span></span><button type="button" class="btn" id="see" data-t="see">See my list</button></div>
+</div>
+
+<section class="view exams" id="v-jobs" hidden>
+  <h2 data-t="jobsH">Government jobs and exams open now</h2>
+  <p class="stamped" data-t="stamp">Snapshot updated 3 December 2026 (not live). Dates can change, so always check the official site.</p>
+  <div class="chips catf" role="group" aria-label="Filter" data-for="jobs"></div><div class="find"><input type="search" class="q" data-for="jobs" aria-label="Search" data-tp="search" placeholder="Search, e.g. SSC, bank, defence"></div>
+  <h3 class="sub" data-t="openH">Applications open</h3><ul class="grid" id="g-open"></ul>
+  <h3 class="sub" data-t="soonH">Coming soon</h3><ul class="grid" id="g-soon"></ul>
+  <h3 class="sub" data-t="dirH">Official notice pages (always current)</h3><ul class="dir" id="dir"></ul>
+</section>
+<section class="view exams" id="v-results" hidden>
+  <h2 data-t="resH">Latest results</h2>
+  <p class="stamped" data-t="stamp">Snapshot updated 3 December 2026 (not live). Dates can change, so always check the official site.</p>
+  <div class="chips catf" role="group" aria-label="Filter" data-for="results"></div><div class="find"><input type="search" class="q" data-for="results" aria-label="Search" data-tp="search" placeholder="Search"></div>
+  <ul class="grid" id="g-results"></ul>
+</section>
+<section class="view exams" id="v-admit" hidden>
+  <h2 data-t="admH">Admit cards</h2>
+  <p class="stamped" data-t="stamp">Snapshot updated 3 December 2026 (not live). Dates can change, so always check the official site.</p>
+  <div class="chips catf" role="group" aria-label="Filter" data-for="admit"></div><div class="find"><input type="search" class="q" data-for="admit" aria-label="Search" data-tp="search" placeholder="Search"></div>
+  <ul class="grid" id="g-admit"></ul>
+</section>
+
+<footer>
+  <p class="warn" data-t="scam">Applying for these schemes is free. Never pay an agent, and never share an OTP or PIN with anyone who calls about a scheme.</p>
+  <p data-t="foot">Not a government website. Rules were checked in December 2026 against official and news sources, and they change. Always confirm on the official link before you apply. For more schemes, including state schemes, visit myscheme.gov.in.</p>
+</footer>
+
+<script>
+{
+const T={
+en:{title:"Government schemes, jobs and exam updates",sub:"Find schemes you may qualify for, and track job openings, results and admit cards. Nothing you enter leaves this page.",qAge:"Your age",years:"years",qGender:"You are",qArea:"You live in",qCat:"Social category",qInc:"Family income per year",qTax:"Have you ever paid income tax?",qWork:"Your work",qExtra:"Your situation",multi:"Pick all that apply",fAll:"All",fYes:"Likely eligible",fChk:"Worth checking",copy:"Copy my list",reset:"Start again",scam:"Applying for these schemes is free. Never pay an agent, and never share an OTP or PIN with anyone who calls about a scheme.",foot:"Not a government website. Rules were checked in December 2026 against official and news sources, and they change. Always confirm on the official link before you apply. For more schemes, including state schemes, visit myscheme.gov.in.",nOne:"scheme you may qualify for",nMany:"schemes you may qualify for",yes:"Likely eligible",check:"Worth checking",apply:"Official website →",empty:"No matches yet. Fill in a few more answers.",copied:"Copied. Paste it in WhatsApp to share.",copyFail:"Could not copy. Select the text and copy it manually.",listHead:"Government schemes I may qualify for:",found:"schemes found",see:"See my list"},
+hi:{title:"सरकारी योजनाएँ, नौकरियाँ और परीक्षा अपडेट",sub:"जानें कौन-सी योजनाएँ आपको मिल सकती हैं, और नौकरी, रिज़ल्ट व एडमिट कार्ड की जानकारी पाएँ। आपकी जानकारी इस पेज से बाहर नहीं जाती।",qAge:"आपकी उम्र",years:"साल",qGender:"आप हैं",qArea:"आप रहते हैं",qCat:"सामाजिक वर्ग",qInc:"परिवार की सालाना आय",qTax:"क्या आपने कभी आयकर (इनकम टैक्स) भरा है?",qWork:"आपका काम",qExtra:"आपकी स्थिति",multi:"जितने लागू हों, सब चुनें",fAll:"सभी",fYes:"संभवतः पात्र",fChk:"जाँच लें",copy:"मेरी सूची कॉपी करें",reset:"फिर से शुरू करें",scam:"इन योजनाओं के लिए आवेदन मुफ़्त है। किसी एजेंट को पैसे न दें, और योजना के नाम पर फ़ोन करने वाले को कभी OTP या PIN न बताएँ।",foot:"यह सरकारी वेबसाइट नहीं है। नियम दिसंबर 2026 में आधिकारिक और समाचार स्रोतों से जाँचे गए थे, और ये बदलते रहते हैं। आवेदन से पहले आधिकारिक लिंक पर ज़रूर पुष्टि करें। राज्य योजनाओं समेत और योजनाओं के लिए myscheme.gov.in देखें।",nOne:"योजना जिसके आप पात्र हो सकते हैं",nMany:"योजनाएँ जिनके आप पात्र हो सकते हैं",yes:"संभवतः पात्र",check:"जाँच लें",apply:"आधिकारिक वेबसाइट →",empty:"अभी कोई योजना नहीं मिली। कुछ और जवाब भरें।",copied:"कॉपी हो गया। शेयर करने के लिए WhatsApp में पेस्ट करें।",copyFail:"कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।",listHead:"सरकारी योजनाएँ जिनका मैं पात्र हो सकता/सकती हूँ:",found:"योजनाएँ मिलीं",see:"मेरी सूची देखें"}};
+
+const OPT={
+gender:[["m","Male","पुरुष"],["f","Female","महिला"],["o","Other","अन्य"]],
+area:[["rural","Village","गाँव"],["urban","Town or city","शहर/कस्बा"]],
+cat:[["gen","General","सामान्य"],["obc","OBC","ओबीसी"],["sc","SC","अनुसूचित जाति (SC)"],["st","ST","अनुसूचित जनजाति (ST)"]],
+inc:[["0","Up to ₹1.8 lakh","₹1.8 लाख तक"],["1","₹1.8–3 lakh","₹1.8–3 लाख"],["2","₹3–6 lakh","₹3–6 लाख"],["3","₹6–9 lakh","₹6–9 लाख"],["4","₹9–12 lakh","₹9–12 लाख"],["5","Above ₹12 lakh","₹12 लाख से ज़्यादा"]],
+tax:[["no","No","नहीं"],["yes","Yes","हाँ"]],
+work:[["farmer","Farmer with own land","अपनी ज़मीन वाला किसान"],["farmlab","Farm labourer","खेतिहर मज़दूर"],["unorg","Daily wage, domestic or gig worker","दिहाड़ी, घरेलू या गिग कामगार"],["vendor","Street vendor","रेहड़ी-पटरी विक्रेता"],["artisan","Traditional artisan (carpenter, potter, tailor…)","पारंपरिक कारीगर (बढ़ई, कुम्हार, दर्ज़ी…)"],["business","Run a small business","छोटा व्यवसाय चलाते हैं"],["startbiz","Want to start a business","व्यवसाय शुरू करना चाहते हैं"],["salaried","Salaried job with PF/ESIC","PF/ESIC वाली नौकरी"],["govt","Government employee","सरकारी कर्मचारी"],["student","Student","विद्यार्थी"],["none","Not working","अभी काम नहीं"]],
+extra:[["land2","Land up to 2 hectares (5 acres)","2 हेक्टेयर (5 एकड़) तक ज़मीन"],["nopucca","No pucca house","पक्का घर नहीं है"],["ownhouse","Own a house with a roof","अपना घर, छत वाला"],["nolpg","No LPG gas connection at home","घर में LPG गैस कनेक्शन नहीं"],["pregnant","Pregnant or new mother","गर्भवती या नई माँ"],["girl10","Have a daughter under 10","10 साल से छोटी बेटी है"],["govtfam","A family member has a permanent govt job","परिवार में किसी की स्थायी सरकारी नौकरी"]]};
+
+const S=[
+{id:"pmjay70",n:["Ayushman Bharat for seniors (Vay Vandana card)","आयुष्मान भारत – वरिष्ठ नागरिक (वय वंदना कार्ड)"],b:["Free hospital treatment up to ₹5 lakh a year, whatever your income.","आय चाहे जो हो, सालाना ₹5 लाख तक मुफ़्त अस्पताल इलाज।"],w:["Everyone aged 70 or above, by the age on Aadhaar. Aadhaar e-KYC needed.","70 साल या उससे ज़्यादा उम्र के सभी लोग (आधार पर दर्ज उम्र के अनुसार)। आधार e-KYC ज़रूरी।"],u:"https://beneficiary.nha.gov.in/",t:p=>p.age>=70?"yes":0},
+{id:"pmjay",n:["Ayushman Bharat PM-JAY","आयुष्मान भारत PM-JAY"],b:["Free hospital treatment up to ₹5 lakh per family a year.","प्रति परिवार सालाना ₹5 लाख तक मुफ़्त अस्पताल इलाज।"],w:["For poor and vulnerable families on the SECC 2011 or state lists. Search your name on the site.","SECC 2011 या राज्य सूची में शामिल गरीब परिवारों के लिए। वेबसाइट पर अपना नाम खोजें।"],u:"https://beneficiary.nha.gov.in/",t:p=>p.age<70&&(p.inc<=1||p.cat=="sc"||p.cat=="st"||p.w.farmlab||p.w.unorg)?"check":0},
+{id:"pmkisan",n:["PM-KISAN","पीएम-किसान"],b:["₹6,000 a year, paid as three ₹2,000 instalments into your bank.","साल में ₹6,000, ₹2,000 की तीन किस्तों में सीधे बैंक खाते में।"],w:["Land-owning farmer families. Not for income-tax payers, most government employees, or pensioners getting ₹10,000+ a month. e-KYC needed.","ज़मीन वाले किसान परिवार। आयकरदाता, ज़्यादातर सरकारी कर्मचारी और ₹10,000+ मासिक पेंशन वाले पात्र नहीं। e-KYC ज़रूरी।"],u:"https://pmkisan.gov.in/",t:p=>p.w.farmer&&!p.tax&&!p.w.govt?"yes":0},
+{id:"pmkmy",n:["PM Kisan Maandhan (farmer pension)","पीएम किसान मानधन (किसान पेंशन)"],b:["₹3,000 a month pension from age 60. You pay ₹55–200 a month and the government matches it.","60 साल के बाद ₹3,000 मासिक पेंशन। आप ₹55–200 महीना देते हैं, उतना ही सरकार देती है।"],w:["Small and marginal farmers with up to 2 hectares, joining at age 18–40. Not for those already in NPS, ESIC or EPF.","2 हेक्टेयर तक ज़मीन वाले छोटे किसान, 18–40 की उम्र में जुड़ें। NPS, ESIC या EPF वाले पात्र नहीं।"],u:"https://maandhan.in/",t:p=>p.w.farmer&&p.x.land2&&p.age>=18&&p.age<=40&&!p.w.salaried?"yes":0},
+{id:"kcc",n:["Kisan Credit Card","किसान क्रेडिट कार्ड"],b:["Crop and farm loans at low, subsidised interest from your bank.","बैंक से कम, सब्सिडी वाले ब्याज पर फ़सल और खेती का कर्ज़।"],w:["Farmers, including those in animal husbandry and fisheries. Apply at your bank branch.","किसान, पशुपालन और मछली पालन करने वाले भी। अपनी बैंक शाखा में आवेदन करें।"],u:"https://pmkisan.gov.in/",t:p=>p.w.farmer?"yes":0},
+{id:"pmfby",n:["PM Fasal Bima (crop insurance)","पीएम फ़सल बीमा"],b:["Low-premium insurance for crop loss from drought, flood, pests and other natural causes.","सूखा, बाढ़, कीट जैसी प्राकृतिक वजहों से फ़सल नुकसान का कम प्रीमियम वाला बीमा।"],w:["Farmers growing notified crops in notified areas, including tenant farmers.","अधिसूचित क्षेत्रों में अधिसूचित फ़सल उगाने वाले किसान, बटाईदार भी।"],u:"https://pmfby.gov.in/",t:p=>p.w.farmer?"yes":0},
+{id:"pmjjby",n:["PM Jeevan Jyoti Bima (life cover)","पीएम जीवन ज्योति बीमा"],b:["₹2 lakh life insurance for ₹436 a year, auto-debited from your account.","₹436 सालाना में ₹2 लाख का जीवन बीमा, खाते से अपने-आप कटता है।"],w:["Age 18–50 with a bank or post office savings account. Cover continues to age 55.","18–50 साल, बैंक या डाकघर बचत खाते के साथ। बीमा 55 साल तक चलता है।"],u:"https://jansuraksha.gov.in/",t:p=>p.age>=18&&p.age<=50?"yes":0},
+{id:"pmsby",n:["PM Suraksha Bima (accident cover)","पीएम सुरक्षा बीमा"],b:["₹2 lakh accident insurance for just ₹20 a year.","सिर्फ़ ₹20 सालाना में ₹2 लाख का दुर्घटना बीमा।"],w:["Age 18–70 with a bank or post office savings account.","18–70 साल, बैंक या डाकघर बचत खाते के साथ।"],u:"https://jansuraksha.gov.in/",t:p=>p.age>=18&&p.age<=70?"yes":0},
+{id:"apy",n:["Atal Pension Yojana","अटल पेंशन योजना"],b:["Guaranteed pension of ₹1,000–5,000 a month from age 60.","60 साल से ₹1,000–5,000 मासिक पेंशन की गारंटी।"],w:["Join at age 18–40 with a savings account. Not for anyone who is or has been an income-tax payer.","18–40 की उम्र में बचत खाते से जुड़ें। जो कभी आयकरदाता रहे हों, वे पात्र नहीं।"],u:"https://www.myscheme.gov.in/schemes/apy",t:p=>p.age>=18&&p.age<=40&&!p.tax?"yes":0},
+{id:"pmsym",n:["PM Shram Yogi Maandhan (worker pension)","पीएम श्रम योगी मानधन (कामगार पेंशन)"],b:["₹3,000 a month pension from age 60. Contributions start at ₹55 a month, matched by the government.","60 साल के बाद ₹3,000 मासिक पेंशन। अंशदान ₹55 महीने से शुरू, उतना ही सरकार देती है।"],w:["Unorganised workers aged 18–40 earning ₹15,000 a month or less. Not in EPF, ESIC or NPS, and not a taxpayer.","18–40 साल के असंगठित कामगार जिनकी आय ₹15,000 महीना या कम हो। EPF, ESIC, NPS में न हों, आयकरदाता न हों।"],u:"https://maandhan.in/",t:p=>p.age>=18&&p.age<=40&&p.unorg&&!p.tax&&!p.w.salaried&&!p.w.govt?(p.inc==0?"yes":p.inc==1?"check":0):0},
+{id:"eshram",n:["e-Shram card","ई-श्रम कार्ड"],b:["A free worker ID (UAN) that links you to welfare schemes for workers.","मुफ़्त कामगार पहचान पत्र (UAN), जो आपको कामगार कल्याण योजनाओं से जोड़ता है।"],w:["Unorganised workers aged 16–59, including farm and gig workers. Not in EPFO or ESIC, and not a taxpayer.","16–59 साल के असंगठित कामगार, खेत और गिग कामगार भी। EPFO या ESIC में न हों, आयकरदाता न हों।"],u:"https://eshram.gov.in/",t:p=>p.age>=16&&p.age<=59&&(p.unorg||p.w.farmer)&&!p.tax&&!p.w.salaried&&!p.w.govt?"yes":0},
+{id:"mudra",n:["PM Mudra loan","पीएम मुद्रा लोन"],b:["Business loans without collateral: Shishu up to ₹50,000, Kishore up to ₹5 lakh, Tarun up to ₹10 lakh, Tarun Plus up to ₹20 lakh.","बिना गारंटी व्यवसाय लोन: शिशु ₹50,000 तक, किशोर ₹5 लाख तक, तरुण ₹10 लाख तक, तरुण प्लस ₹20 लाख तक।"],w:["Small non-farm businesses in trade, manufacturing or services, plus dairy, poultry and similar. Tarun Plus is for those who repaid a Tarun loan.","व्यापार, निर्माण या सेवा वाले छोटे गैर-कृषि व्यवसाय, डेयरी, मुर्गीपालन आदि भी। तरुण प्लस उनके लिए जिन्होंने तरुण लोन चुकाया हो।"],u:"https://www.jansamarth.in/",t:p=>p.age>=18&&(p.w.business||p.w.startbiz||p.w.vendor||p.w.artisan)?"yes":0},
+{id:"standup",n:["Stand-Up India","स्टैंड-अप इंडिया"],b:["Bank loan of ₹10 lakh to ₹1 crore to start a new enterprise.","नया उद्यम शुरू करने के लिए ₹10 लाख से ₹1 करोड़ तक का बैंक लोन।"],w:["SC/ST or women entrepreneurs aged 18+, for a first-time (greenfield) venture.","18+ उम्र के SC/ST या महिला उद्यमी, पहली बार (ग्रीनफ़ील्ड) व्यवसाय के लिए।"],u:"https://www.standupmitra.in/",t:p=>p.age>=18&&p.w.startbiz&&(p.gender=="f"||p.cat=="sc"||p.cat=="st")?"yes":0},
+{id:"vish",n:["PM Vishwakarma","पीएम विश्वकर्मा"],b:["Toolkit grant up to ₹15,000, training with ₹500 a day stipend, and loans up to ₹3 lakh at 5% interest.","₹15,000 तक टूलकिट सहायता, ₹500 रोज़ भत्ते के साथ प्रशिक्षण, और 5% ब्याज पर ₹3 लाख तक लोन।"],w:["Artisans aged 18+ in one of 18 traditional trades: carpenter, blacksmith, potter, tailor, cobbler, barber, mason and more.","18 पारंपरिक कामों में लगे 18+ उम्र के कारीगर: बढ़ई, लोहार, कुम्हार, दर्ज़ी, मोची, नाई, राजमिस्त्री आदि।"],u:"https://pmvishwakarma.gov.in/",t:p=>p.age>=18&&p.w.artisan&&!p.w.govt?"yes":0},
+{id:"svanidhi",n:["PM SVANidhi (street vendor loan)","पीएम स्वनिधि (रेहड़ी-पटरी लोन)"],b:["Loans of ₹15,000, then ₹25,000, then ₹50,000, plus a UPI credit card after you repay the second loan.","₹15,000, फिर ₹25,000, फिर ₹50,000 का लोन, और दूसरा लोन चुकाने पर UPI क्रेडिट कार्ड।"],w:["Street vendors with a vending certificate, ID card or recommendation letter from the town body. Being extended to census towns and peri-urban areas.","नगर निकाय से वेंडिंग प्रमाणपत्र, पहचान पत्र या सिफ़ारिश पत्र वाले विक्रेता। जनगणना कस्बों और शहर से सटे क्षेत्रों तक बढ़ाया जा रहा है।"],u:"https://pmsvanidhi.mohua.gov.in/",t:p=>p.w.vendor?(p.area=="urban"?"yes":"check"):0},
+{id:"pmis",n:["PM Internship Scheme","पीएम इंटर्नशिप योजना"],b:["Paid internship at a top company: ₹9,000 a month plus a ₹6,000 one-time grant, for 6–9 months.","बड़ी कंपनी में पेड इंटर्नशिप: ₹9,000 महीना और ₹6,000 एकमुश्त, 6–9 महीने के लिए।"],w:["Age 18–25, not in a full-time job, family income under ₹12 lakh, no permanent government employee in the family. Final-year students can apply. IIT/IIM graduates and some professional degrees are excluded.","18–25 साल, पूर्णकालिक नौकरी नहीं, परिवार की आय ₹12 लाख से कम, परिवार में स्थायी सरकारी कर्मचारी नहीं। अंतिम वर्ष के छात्र आवेदन कर सकते हैं। IIT/IIM स्नातक और कुछ पेशेवर डिग्री वाले पात्र नहीं।"],u:"https://pminternship.mca.gov.in/",t:p=>p.age>=18&&p.age<=25&&!p.w.salaried&&!p.w.govt&&p.inc<=4&&!p.x.govtfam?(p.w.student?"check":"yes"):0},
+{id:"surya",n:["PM Surya Ghar (rooftop solar)","पीएम सूर्य घर (छत पर सोलर)"],b:["Subsidy of ₹30,000–78,000 on rooftop solar and up to 300 units of free power a month.","छत पर सोलर के लिए ₹30,000–78,000 की सब्सिडी और हर महीने 300 यूनिट तक मुफ़्त बिजली।"],w:["Households that own a house with a suitable roof and a valid electricity connection. Install through a listed vendor.","जिनका अपना घर, उपयुक्त छत और बिजली कनेक्शन हो। सूचीबद्ध विक्रेता से ही लगवाएँ।"],u:"https://pmsuryaghar.gov.in/",t:p=>p.x.ownhouse?"yes":0},
+{id:"pmayu",n:["PM Awas Yojana – Urban 2.0","पीएम आवास योजना – शहरी 2.0"],b:["Up to ₹2.5 lakh to build or buy a home, or an interest subsidy on a home loan.","घर बनाने या खरीदने के लिए ₹2.5 लाख तक, या होम लोन पर ब्याज सब्सिडी।"],w:["Urban families with no pucca house anywhere in India. Income up to ₹9 lakh: EWS up to ₹3 lakh, LIG ₹3–6 lakh, MIG ₹6–9 lakh.","शहरी परिवार जिनका देश में कहीं पक्का घर नहीं। आय ₹9 लाख तक: EWS ₹3 लाख तक, LIG ₹3–6 लाख, MIG ₹6–9 लाख।"],u:"https://pmay-urban.gov.in/",t:p=>p.area=="urban"&&p.x.nopucca&&p.inc<=3?"yes":0},
+{id:"pmayg",n:["PM Awas Yojana – Gramin","पीएम आवास योजना – ग्रामीण"],b:["Help to build a pucca house: ₹1.2 lakh in the plains, ₹1.3 lakh in hilly and North-East states.","पक्का घर बनाने में मदद: मैदानी इलाकों में ₹1.2 लाख, पहाड़ी और पूर्वोत्तर राज्यों में ₹1.3 लाख।"],w:["Rural families without a pucca house, chosen through the Awaas+ survey and gram sabha. Ask your panchayat.","पक्के घर के बिना ग्रामीण परिवार, आवास+ सर्वे और ग्राम सभा से चुने जाते हैं। अपनी पंचायत से पूछें।"],u:"https://pmayg.nic.in/",t:p=>p.area=="rural"&&p.x.nopucca?"check":0},
+{id:"pmmvy",n:["PM Matru Vandana (maternity benefit)","पीएम मातृ वंदना (मातृत्व लाभ)"],b:["₹5,000 for the first child in two instalments, and ₹6,000 if the second child is a girl.","पहले बच्चे पर दो किस्तों में ₹5,000, और दूसरी संतान बेटी हो तो ₹6,000।"],w:["Pregnant women and new mothers. Register at your Anganwadi centre or online.","गर्भवती महिलाएँ और नई माँएँ। आंगनवाड़ी केंद्र पर या ऑनलाइन पंजीकरण करें।"],u:"https://pmmvy.wcd.gov.in/",t:p=>p.gender=="f"&&p.x.pregnant?"yes":0},
+{id:"ssy",n:["Sukanya Samriddhi (girl child savings)","सुकन्या समृद्धि (बेटी बचत खाता)"],b:["Tax-free savings for your daughter at 8.2% interest (Oct–Dec 2026). Deposit from ₹250 a year.","बेटी के लिए 8.2% ब्याज (अक्टूबर–दिसंबर 2026) वाली कर-मुक्त बचत। ₹250 सालाना से जमा।"],w:["For a girl below 10 years. Open at a post office or bank, for up to two daughters.","10 साल से छोटी बेटी के लिए। डाकघर या बैंक में, अधिकतम दो बेटियों के लिए।"],u:"https://www.indiapost.gov.in/",t:p=>p.x.girl10?"yes":0},
+{id:"ujjwala",n:["PM Ujjwala (free LPG connection)","पीएम उज्ज्वला (मुफ़्त LPG कनेक्शन)"],b:["A free, deposit-free LPG connection in the woman's name.","महिला के नाम पर मुफ़्त, बिना जमा राशि का LPG कनेक्शन।"],w:["An adult woman from a poor household with no LPG connection at home.","गरीब परिवार की वयस्क महिला, जिसके घर में LPG कनेक्शन न हो।"],u:"https://www.pmuy.gov.in/",t:p=>p.gender=="f"&&p.age>=18&&p.x.nolpg?(p.inc<=1||p.cat=="sc"||p.cat=="st"?"yes":p.inc==2?"check":0):0},
+{id:"nsp",n:["National Scholarship Portal","राष्ट्रीय छात्रवृत्ति पोर्टल"],b:["Central and state scholarships for school and college students.","स्कूल और कॉलेज छात्रों के लिए केंद्र और राज्य की छात्रवृत्तियाँ।"],w:["Depends on your class, category and family income. The portal lists what you can apply for.","आपकी कक्षा, वर्ग और पारिवारिक आय पर निर्भर। पोर्टल पर देखें कि आप किसके लिए आवेदन कर सकते हैं।"],u:"https://scholarships.gov.in/",t:p=>p.w.student?"check":0}
+];
+
+Object.assign(T.en,{qState:"Your state",tSchemes:"Schemes",tJobs:"Jobs",tResults:"Results",tAdmit:"Admit cards",jobsH:"Government jobs and exams open now",stamp:"Snapshot updated 3 December 2026 (not live). Dates can change, so always check the official site.",stampLive:"Updated {d}. Found automatically on official sites and checked by a person before publishing. Always confirm on the official site.",openH:"Applications open",soonH:"Coming soon",dirH:"Official notice pages (always current)",resH:"Latest results",admH:"Admit cards",search:"Search, e.g. SSC, bank, defence",pick:"Choose your state",stateTag:"State scheme",visit:"Official site →",noMatch:"Nothing matches your search.",stateNone:"We haven't added this state's schemes yet. See them on myscheme.gov.in (filter by your state) or your state portal:",stateHas:"Showing central schemes plus schemes from",stateWarn:"State schemes change often, especially after elections. Check the official site before applying.",cAll:"All",ccentral:"Central govt",cstate:"State govt",cpsu:"PSU",cstudent:"Students",myState:"Your state"});
+Object.assign(T.hi,{qState:"आपका राज्य",tSchemes:"योजनाएँ",tJobs:"नौकरियाँ",tResults:"रिज़ल्ट",tAdmit:"एडमिट कार्ड",jobsH:"अभी खुली सरकारी नौकरियाँ और परीक्षाएँ",stamp:"जानकारी 3 दिसंबर 2026 तक की है। यह पेज अपने-आप अपडेट नहीं होता, आधिकारिक वेबसाइट ज़रूर देखें।",stampLive:"{d} को अपडेट। आधिकारिक वेबसाइटों से अपने-आप खोजा गया और प्रकाशन से पहले जाँचा गया। आधिकारिक वेबसाइट पर पुष्टि ज़रूर करें।",openH:"आवेदन चालू",soonH:"जल्द आने वाली",dirH:"आधिकारिक सूचना पेज (हमेशा अपडेट)",resH:"ताज़ा रिज़ल्ट",admH:"एडमिट कार्ड",search:"खोजें, जैसे SSC, बैंक, रक्षा",pick:"अपना राज्य चुनें",stateTag:"राज्य योजना",visit:"आधिकारिक वेबसाइट →",noMatch:"आपकी खोज से कुछ नहीं मिला।",stateNone:"इस राज्य की योजनाएँ अभी जोड़ी नहीं गई हैं। myscheme.gov.in पर (अपना राज्य चुनकर) या राज्य पोर्टल पर देखें:",stateHas:"केंद्र की योजनाएँ और इस राज्य की योजनाएँ दिख रही हैं:",stateWarn:"राज्य योजनाएँ अक्सर बदलती हैं, खासकर चुनाव के बाद। आवेदन से पहले आधिकारिक वेबसाइट देखें।",cAll:"सभी",ccentral:"केंद्र सरकार",cstate:"राज्य सरकार",cpsu:"PSU",cstudent:"छात्र",myState:"आपका राज्य"});
+OPT.extra.splice(6,0,["schoolkid","Have school-going children","स्कूल जाने वाले बच्चे हैं"]);
+
+/* State schemes. t(p) returns "yes", "check" or 0; default "check". */
+const ST=[
+["AN","Andaman & Nicobar Islands","अंडमान और निकोबार","https://www.andaman.gov.in/"],["AP","Andhra Pradesh","आंध्र प्रदेश","https://www.ap.gov.in/"],["AR","Arunachal Pradesh","अरुणाचल प्रदेश","https://arunachalpradesh.gov.in/"],["AS","Assam","असम","https://cm.assam.gov.in/schemes"],["BR","Bihar","बिहार","https://state.bihar.gov.in/"],["CH","Chandigarh","चंडीगढ़","https://chandigarh.gov.in/"],["CG","Chhattisgarh","छत्तीसगढ़","https://cgstate.gov.in/"],["DN","Dadra & Nagar Haveli and Daman & Diu","दादरा-नगर हवेली और दमन-दीव","https://ddd.gov.in/"],["DL","Delhi","दिल्ली","https://delhi.gov.in/"],["GA","Goa","गोवा","https://www.goa.gov.in/"],["GJ","Gujarat","गुजरात","https://gujaratindia.gov.in/"],["HR","Haryana","हरियाणा","https://haryana.gov.in/"],["HP","Himachal Pradesh","हिमाचल प्रदेश","https://himachal.nic.in/"],["JK","Jammu & Kashmir","जम्मू और कश्मीर","https://jk.gov.in/"],["JH","Jharkhand","झारखंड","https://www.jharkhand.gov.in/"],["KA","Karnataka","कर्नाटक","https://www.karnataka.gov.in/"],["KL","Kerala","केरल","https://kerala.gov.in/"],["LA","Ladakh","लद्दाख","https://ladakh.gov.in/"],["LD","Lakshadweep","लक्षद्वीप","https://lakshadweep.gov.in/"],["MP","Madhya Pradesh","मध्य प्रदेश","https://mp.gov.in/"],["MH","Maharashtra","महाराष्ट्र","https://www.maharashtra.gov.in/"],["MN","Manipur","मणिपुर","https://manipur.gov.in/"],["ML","Meghalaya","मेघालय","https://meghalaya.gov.in/"],["MZ","Mizoram","मिज़ोरम","https://mizoram.gov.in/"],["NL","Nagaland","नागालैंड","https://www.nagaland.gov.in/"],["OD","Odisha","ओडिशा","https://odisha.gov.in/"],["PY","Puducherry","पुडुचेरी","https://www.py.gov.in/"],["PB","Punjab","पंजाब","https://punjab.gov.in/"],["RJ","Rajasthan","राजस्थान","https://rajasthan.gov.in/"],["SK","Sikkim","सिक्किम","https://sikkim.gov.in/"],["TN","Tamil Nadu","तमिलनाडु","https://www.tn.gov.in/"],["TG","Telangana","तेलंगाना","https://www.telangana.gov.in/"],["TR","Tripura","त्रिपुरा","https://tripura.gov.in/"],["UP","Uttar Pradesh","उत्तर प्रदेश","https://up.gov.in/"],["UK","Uttarakhand","उत्तराखंड","https://uk.gov.in/"],["WB","West Bengal","पश्चिम बंगाल","https://wb.gov.in/"]];
+const F=p=>p.gender=="f";
+const SS={
+AS:[
+{n:["Orunodoi","অৰুণোদই / ओरुनोदोई"],b:["₹1,250 a month paid to the woman of an eligible poor family, on the 10th of each month.","पात्र गरीब परिवार की महिला को हर महीने ₹1,250, हर महीने की 10 तारीख को।"],w:["Economically weak families selected by the state. Check status on the Orunodoi portal.","राज्य द्वारा चुने गए आर्थिक रूप से कमज़ोर परिवार। ओरुनोदोई पोर्टल पर स्थिति देखें।"],u:"https://orunodoi.assam.gov.in/",t:p=>F(p)&&p.age>=18&&p.inc<=1?"check":0},
+{n:["Nijut Moina","निजुत मोइना"],b:["Monthly support for girl students in higher education, to keep girls studying and prevent child marriage.","उच्च शिक्षा में पढ़ रही छात्राओं को मासिक सहायता, ताकि वे पढ़ाई जारी रखें और बाल विवाह रुके।"],w:["Girl students in Class 11 onwards, degree and PG. From 2026 also polytechnic and integrated PG students.","कक्षा 11 से आगे, डिग्री और PG की छात्राएँ। 2026 से पॉलिटेक्निक और इंटीग्रेटेड PG छात्राएँ भी।"],u:"https://cm.assam.gov.in/schemes",t:p=>F(p)&&p.w.student?"check":0},
+{n:["Nijut Babu","निजुत बाबू"],b:["Monthly support for male students in UG and PG courses.","UG और PG पढ़ने वाले छात्रों को मासिक सहायता।"],w:["Boys from economically weaker families in undergraduate or postgraduate study.","आर्थिक रूप से कमज़ोर परिवारों के UG या PG छात्र।"],u:"https://cm.assam.gov.in/schemes",t:p=>p.gender=="m"&&p.w.student?"check":0}],
+UP:[
+{n:["Mukhyamantri Kanya Sumangala","मुख्यमंत्री कन्या सुमंगला"],b:["₹25,000 for a daughter, paid in 6 stages from birth to graduation.","बेटी के लिए ₹25,000, जन्म से स्नातक तक 6 किस्तों में।"],w:["Girls in UP from families earning up to ₹3 lakh a year.","₹3 लाख तक सालाना आय वाले UP परिवारों की बेटियाँ।"],u:"https://mksy.up.gov.in/",t:p=>p.x.girl10&&p.inc<=1?"check":0}],
+BR:[
+{n:["Mukhyamantri Mahila Rojgar Yojana","मुख्यमंत्री महिला रोज़गार योजना"],b:["₹10,000 to one woman per family to start a business, then up to ₹2 lakh more if the business runs well.","हर परिवार की एक महिला को व्यवसाय शुरू करने के लिए ₹10,000, फिर काम ठीक चलने पर ₹2 लाख तक और।"],w:["One woman from each family in Bihar.","बिहार के हर परिवार की एक महिला।"],u:"https://state.bihar.gov.in/",t:p=>F(p)&&p.age>=18?"check":0},
+{n:["Mukhyamantri Udyami Yojana","मुख्यमंत्री उद्यमी योजना"],b:["Up to ₹10 lakh to start a business: half as a grant, half as a loan.","व्यवसाय शुरू करने के लिए ₹10 लाख तक: आधा अनुदान, आधा लोन।"],w:["Young entrepreneurs in Bihar starting a new unit. Applications open in rounds.","नई इकाई शुरू करने वाले बिहार के युवा उद्यमी। आवेदन चरणों में खुलते हैं।"],u:"https://udyami.bihar.gov.in/",t:p=>p.w.startbiz?"check":0}],
+MH:[
+{n:["Majhi Ladki Bahin","माझी लाडकी बहीण"],b:["₹1,500 a month to eligible women. Those already getting ₹1,000 under Namo Shetkari get ₹500.","पात्र महिलाओं को ₹1,500 महीना। नमो शेतकरी में ₹1,000 पाने वालों को ₹500।"],w:["Women aged 21–65, family income below ₹2.5 lakh. Yearly e-KYC is required.","21–65 साल की महिलाएँ, परिवार की आय ₹2.5 लाख से कम। हर साल e-KYC ज़रूरी।"],u:"https://ladakibahin.maharashtra.gov.in/",t:p=>F(p)&&p.age>=21&&p.age<=65?(p.inc==0?"yes":p.inc==1?"check":0):0}],
+WB:[
+{n:["Annapurna Yojana","अन्नपूर्णा योजना"],b:["₹3,000 a month to eligible women. It replaced Lakshmir Bhandar from 1 June 2026.","पात्र महिलाओं को ₹3,000 महीना। 1 जून 2026 से लक्ष्मीर भंडार की जगह।"],w:["Women from eligible households, with revised criteria. Check the state portal.","पात्र परिवारों की महिलाएँ, नए मानदंडों के साथ। राज्य पोर्टल देखें।"],u:"https://wb.gov.in/",t:p=>F(p)&&p.age>=18?"check":0}],
+TN:[
+{n:["Kalaignar Magalir Urimai Thogai","कलैञर मगळिर उरिमै तोगै"],b:["₹1,000 a month to women heads of households. The new government is continuing it while it reviews the scheme.","महिला परिवार प्रमुखों को ₹1,000 महीना। नई सरकार समीक्षा करते हुए इसे जारी रखे हुए है।"],w:["Eligible women heads of families in Tamil Nadu.","तमिलनाडु की पात्र महिला परिवार प्रमुख।"],u:"https://kmut.tn.gov.in/",t:p=>F(p)&&p.age>=21?"check":0}],
+MP:[
+{n:["Mukhyamantri Ladli Behna","मुख्यमंत्री लाड़ली बहना"],b:["₹1,500 a month to eligible women.","पात्र महिलाओं को ₹1,500 महीना।"],w:["Women aged 21–60 in Madhya Pradesh who meet the scheme rules.","मध्य प्रदेश की 21–60 साल की पात्र महिलाएँ।"],u:"https://cmladlibahna.mp.gov.in/",t:p=>F(p)&&p.age>=21&&p.age<=60?"check":0}],
+KA:[
+{n:["Gruha Lakshmi","गृह लक्ष्मी"],b:["₹2,000 a month to the woman head of the family.","परिवार की महिला मुखिया को ₹2,000 महीना।"],w:["Woman head of a family with a Karnataka ration card. Re-verification started in August 2026.","कर्नाटक राशन कार्ड वाले परिवार की महिला मुखिया। अगस्त 2026 से दोबारा सत्यापन शुरू।"],u:"https://sevasindhugs.karnataka.gov.in/",t:p=>F(p)&&p.age>=18?"check":0},
+{n:["Shakti (free bus travel)","शक्ति (मुफ़्त बस यात्रा)"],b:["Free travel for women in state government buses.","राज्य सरकारी बसों में महिलाओं की मुफ़्त यात्रा।"],w:["All women in Karnataka. No registration needed.","कर्नाटक की सभी महिलाएँ। पंजीकरण की ज़रूरत नहीं।"],u:"https://www.karnataka.gov.in/",t:p=>F(p)?"yes":0},
+{n:["Yuva Nidhi","युव निधि"],b:["₹3,000 a month for unemployed graduates, ₹1,500 for diploma holders, for up to 2 years.","बेरोज़गार स्नातकों को ₹3,000 और डिप्लोमा धारकों को ₹1,500 महीना, 2 साल तक।"],w:["Unemployed graduates and diploma holders in Karnataka.","कर्नाटक के बेरोज़गार स्नातक और डिप्लोमा धारक।"],u:"https://sevasindhugs.karnataka.gov.in/",t:p=>p.age>=18&&p.age<=35&&(p.w.none||p.w.student)?"check":0},
+{n:["Gruha Jyothi","गृह ज्योति"],b:["Free electricity up to 200 units a month.","हर महीने 200 यूनिट तक मुफ़्त बिजली।"],w:["Households in Karnataka, based on past average use.","कर्नाटक के घर, पिछले औसत उपयोग के आधार पर।"],u:"https://sevasindhugs.karnataka.gov.in/"},
+{n:["Anna Bhagya","अन्न भाग्य"],b:["10 kg free rice per person a month (or cash if rice isn't available).","हर व्यक्ति को महीने में 10 किलो मुफ़्त चावल (या चावल न हो तो नकद)।"],w:["BPL ration card families.","BPL राशन कार्ड वाले परिवार।"],u:"https://ahara.karnataka.gov.in/",t:p=>p.inc<=1?"check":0}],
+RJ:[
+{n:["Lado Protsahan Yojana","लाडो प्रोत्साहन योजना"],b:["Up to ₹1.5 lakh for a daughter in 7 instalments from birth onwards. Rajshree Yojana was merged into it in 2026.","बेटी को जन्म से 7 किस्तों में ₹1.5 लाख तक। 2026 में राजश्री योजना इसमें मिल गई।"],w:["Girls born in Rajasthan in a government or approved hospital, to eligible families.","राजस्थान में सरकारी या मान्य अस्पताल में जन्मी, पात्र परिवारों की बेटियाँ।"],u:"https://rajasthan.gov.in/",t:p=>p.x.girl10?"check":0},
+{n:["Mukhyamantri Ayushman Arogya (MAA)","मुख्यमंत्री आयुष्मान आरोग्य (MAA)"],b:["Cashless health cover of up to ₹25 lakh per family a year at listed hospitals.","सूचीबद्ध अस्पतालों में प्रति परिवार सालाना ₹25 लाख तक कैशलेस इलाज।"],w:["Free for NFSA and other eligible families; others can join by paying a premium.","NFSA और अन्य पात्र परिवारों के लिए मुफ़्त; बाकी प्रीमियम देकर जुड़ सकते हैं।"],u:"https://rajasthan.gov.in/"}],
+OD:[
+{n:["Subhadra Yojana","सुभद्रा योजना"],b:["₹10,000 a year in two ₹5,000 instalments, for 5 years.","5 साल तक हर साल ₹10,000, ₹5,000 की दो किस्तों में।"],w:["Women aged 21–60 in Odisha with family income up to ₹2.5 lakh.","ओडिशा की 21–60 साल की महिलाएँ, परिवार की आय ₹2.5 लाख तक।"],u:"https://subhadra.odisha.gov.in/",t:p=>F(p)&&p.age>=21&&p.age<=60?(p.inc==0?"yes":p.inc==1?"check":0):0}],
+KL:[
+{n:["Social security pension","सामाजिक सुरक्षा पेंशन"],b:["Monthly welfare pension, raised to ₹2,000 in 2026. The new government has promised more but not given a date.","मासिक कल्याण पेंशन, 2026 में ₹2,000 की गई। नई सरकार ने बढ़ाने का वादा किया है, तारीख तय नहीं।"],w:["Elderly, widows, people with disabilities and other eligible groups.","बुज़ुर्ग, विधवाएँ, दिव्यांग और अन्य पात्र वर्ग।"],u:"https://welfarepension.lsgkerala.gov.in/",t:p=>p.age>=60?"check":0},
+{n:["Sthree Suraksha pension","स्त्री सुरक्षा पेंशन"],b:["₹1,000 a month. Whether it continues is under review by the new government.","₹1,000 महीना। नई सरकार इसके जारी रहने की समीक्षा कर रही है।"],w:["Women aged 35–60 from poor families who get no other welfare pension.","35–60 साल की गरीब परिवारों की महिलाएँ, जिन्हें कोई और पेंशन नहीं मिलती।"],u:"https://kerala.gov.in/",t:p=>F(p)&&p.age>=35&&p.age<=60?"check":0}],
+TG:[
+{n:["Rythu Bharosa","रैतु भरोसा"],b:["₹12,000 per acre a year for farmers, paid as ₹6,000 per season.","किसानों को प्रति एकड़ सालाना ₹12,000, हर सीज़न ₹6,000।"],w:["Farmers whose cultivable land is in the Bhu Bharati records. Payments have been released in phases.","जिनकी खेती की ज़मीन भू भारती रिकॉर्ड में है। भुगतान चरणों में हुआ है।"],u:"https://www.telangana.gov.in/",t:p=>p.w.farmer?"yes":0},
+{n:["Mahalakshmi","महालक्ष्मी"],b:["Free bus travel for women and girls in state buses, and LPG cylinders at ₹500.","राज्य बसों में महिलाओं-लड़कियों की मुफ़्त यात्रा, और ₹500 में LPG सिलेंडर।"],w:["Women in Telangana. LPG subsidy for eligible households.","तेलंगाना की महिलाएँ। LPG सब्सिडी पात्र परिवारों को।"],u:"https://www.telangana.gov.in/",t:p=>F(p)?"yes":0}],
+AP:[
+{n:["Talliki Vandanam","तल्लिकी वंदनम"],b:["₹15,000 a year for every school-going child, paid to the mother.","हर स्कूल जाने वाले बच्चे के लिए सालाना ₹15,000, माँ के खाते में।"],w:["Mothers or guardians of eligible students up to intermediate.","इंटरमीडिएट तक के पात्र छात्रों की माँ या अभिभावक।"],u:"https://www.ap.gov.in/",t:p=>p.x.schoolkid?"check":0},
+{n:["Annadata Sukhibhava","अन्नदाता सुखीभव"],b:["₹20,000 a year for farmers, including the ₹6,000 from PM-KISAN.","किसानों को सालाना ₹20,000, जिसमें PM-KISAN के ₹6,000 शामिल।"],w:["Eligible land-owning farmers in Andhra Pradesh.","आंध्र प्रदेश के पात्र ज़मीन वाले किसान।"],u:"https://www.ap.gov.in/",t:p=>p.w.farmer?"yes":0}],
+DL:[
+{n:["Delhi Lakshmi Yojana","दिल्ली लक्ष्मी योजना"],b:["₹2,500 a month for women from economically weaker families. Formerly called Mahila Samriddhi Yojana.","आर्थिक रूप से कमज़ोर परिवारों की महिलाओं को ₹2,500 महीना। पहले महिला समृद्धि योजना कहलाती थी।"],w:["Low-income women in Delhi. Online registration opened in August 2026.","दिल्ली की कम आय वाली महिलाएँ। ऑनलाइन पंजीकरण अगस्त 2026 में शुरू हुआ।"],u:"https://dly.delhi.gov.in/",t:p=>F(p)&&p.age>=18&&p.age<=60&&p.inc<=1?"check":0}],
+JH:[
+{n:["Mukhyamantri Maiya Samman","मुख्यमंत्री मईयां सम्मान"],b:["₹2,500 a month to eligible women.","पात्र महिलाओं को ₹2,500 महीना।"],w:["Women aged 18–50 from families with a Jharkhand ration card.","झारखंड राशन कार्ड वाले परिवारों की 18–50 साल की महिलाएँ।"],u:"https://mmmsy.jharkhand.gov.in/",t:p=>F(p)&&p.age>=18&&p.age<=50?(p.inc<=1?"yes":"check"):0}],
+CG:[
+{n:["Mahtari Vandan Yojana","महतारी वंदन योजना"],b:["₹1,000 a month to eligible women.","पात्र महिलाओं को ₹1,000 महीना।"],w:["Married women aged 21+ in Chhattisgarh, including widowed, divorced and abandoned women.","छत्तीसगढ़ की 21+ उम्र की विवाहित महिलाएँ, विधवा, तलाकशुदा और परित्यक्ता भी।"],u:"https://mahtarivandan.cgstate.gov.in/",t:p=>F(p)&&p.age>=21?"check":0}],
+HR:[
+{n:["Deen Dayal Lado Lakshmi","दीन दयाल लाडो लक्ष्मी"],b:["₹2,100 a month to eligible women. Under 2026 rules, part may be kept as a savings deposit.","पात्र महिलाओं को ₹2,100 महीना। 2026 के नियमों में कुछ हिस्सा बचत जमा के रूप में रखा जा सकता है।"],w:["Women aged 23+ living in Haryana who meet the income rules.","हरियाणा में रहने वाली 23+ उम्र की महिलाएँ जो आय नियमों में आती हों।"],u:"https://wcdhry.gov.in/",t:p=>F(p)&&p.age>=23?"check":0}]
+};
+
+/* Exam snapshot, 3 Dec 2026 */
+let EX={
+open:[
+{c:"psu",n:"NLC India – Graduate Executive Trainee",d:["Apply by 14 Dec 2026 · 143 posts","14 दिसंबर 2026 तक आवेदन · 143 पद"],x:["Engineering graduates; selection uses a GATE score. Check the notice for which GATE year counts.","इंजीनियरिंग स्नातक; चयन GATE स्कोर से। कौन-से साल का GATE मान्य है, सूचना में देखें।"],u:"https://www.nlcindia.in/",k:"psu engineer gate nlc"},
+{c:"psu",n:"DVC – Executive Trainee",d:["Apply by 6 Dec 2026 · 108 posts","6 दिसंबर 2026 तक आवेदन · 108 पद"],x:["Electrical, civil and other engineering branches at Damodar Valley Corporation.","दामोदर वैली कॉरपोरेशन में इलेक्ट्रिकल, सिविल और अन्य इंजीनियरिंग शाखाएँ।"],u:"https://www.dvc.gov.in/",k:"psu engineer power"},
+{c:"psu",n:"BEL – Engineer posts",d:["Apply by 8–9 Dec 2026 · 40 posts","8–9 दिसंबर 2026 तक आवेदन · 40 पद"],x:["Senior Engineer, Deputy Manager, Field Operation and Project Engineer roles. Separate notices with different dates.","सीनियर इंजीनियर, डिप्टी मैनेजर, फ़ील्ड ऑपरेशन और प्रोजेक्ट इंजीनियर। अलग-अलग सूचनाएँ, अलग तारीखें।"],u:"https://bel-india.in/",k:"psu engineer defence bel"},
+{c:"psu",n:"IOCL – Apprentices (Barauni & Pipelines)",d:["Apply by 5–6 Dec 2026 · 772 posts","5–6 दिसंबर 2026 तक आवेदन · 772 पद"],x:["Trade, technician and graduate apprentices: 10th/12th, ITI, diploma or degree. Training with stipend, not a permanent job.","ट्रेड, टेक्नीशियन और ग्रेजुएट अप्रेंटिस: 10वीं/12वीं, ITI, डिप्लोमा या डिग्री। स्टाइपेंड वाली ट्रेनिंग, स्थायी नौकरी नहीं।"],u:"https://iocl.com/apprenticeships",k:"psu apprentice iti 10th 12th oil"},
+{c:"state",st:"AP",n:"AP Police (SLPRB) – SI, Constable & more",d:["Apply by 16 Dec 2026, 5 PM · 2,197 posts","16 दिसंबर 2026 शाम 5 बजे तक · 2,197 पद"],x:["Sub Inspector, Constable, Fireman, Warder and others. 1,534 posts are open in this window.","सब इंस्पेक्टर, कॉन्स्टेबल, फ़ायरमैन, वार्डर आदि। इस चरण में 1,534 पद खुले हैं।"],u:"https://slprb.ap.gov.in/",k:"state police andhra"},
+{c:"state",st:"OD",n:"OSSC CHSL (Odisha)",d:["Apply by 24 Dec 2026 · 132 posts","24 दिसंबर 2026 तक आवेदन · 132 पद"],x:["Odisha state posts for 12th pass candidates.","12वीं पास के लिए ओडिशा राज्य के पद।"],u:"https://www.ossc.gov.in/",k:"state odisha 12th"},
+{c:"state",st:"OD",n:"OPSC Insurance Medical Officer (Odisha)",d:["Apply by 24 Dec 2026 · 58 posts","24 दिसंबर 2026 तक आवेदन · 58 पद"],x:["For MBBS doctors in Odisha.","ओडिशा में MBBS डॉक्टरों के लिए।"],u:"https://www.opsc.gov.in/",k:"state odisha doctor mbbs"},
+{c:"state",st:"CG",n:"Chhattisgarh Police – Bastar Fighter Constable",d:["Apply by 12 Dec 2026 · 570+ posts","12 दिसंबर 2026 तक आवेदन · 570+ पद"],x:["District-wise recruitment in Bastar region (Bilaspur, Bastar, Kondagaon units and others). For local youth, 10th pass for most posts.","बस्तर क्षेत्र में ज़िलेवार भर्ती (बिलासपुर, बस्तर, कोंडागांव आदि)। स्थानीय युवाओं के लिए, ज़्यादातर पदों पर 10वीं पास।"],u:"https://cgpolice.gov.in/",k:"state police chhattisgarh 10th"},
+{c:"central",st:"",n:"UPSC NDA & NA (I) 2027",d:["Apply by 22 Dec 2026 · 394 posts","22 दिसंबर 2026 तक आवेदन · 394 पद"],x:["Exam on 11 April 2027. For 12th pass or appearing students joining the Army, Navy or Air Force.","परीक्षा 11 अप्रैल 2027। सेना, नौसेना या वायुसेना के लिए 12वीं पास या 12वीं दे रहे छात्र।"],u:"https://upsconline.nic.in/",k:"defence upsc 12th"},
+{c:"central",st:"",n:"UPSC CDS (I) 2027",d:["Apply by 22 Dec 2026 · 451 posts","22 दिसंबर 2026 तक आवेदन · 451 पद"],x:["Exam on 11 April 2027. For graduates joining IMA, INA, AFA and OTA.","परीक्षा 11 अप्रैल 2027। IMA, INA, AFA और OTA के लिए स्नातक।"],u:"https://upsconline.nic.in/",k:"defence upsc graduate"}],
+soon:[
+{c:"psu",n:"PSU jobs through GATE 2027",d:["Applications mostly Feb–Apr 2027","आवेदन ज़्यादातर फ़रवरी–अप्रैल 2027"],x:["Confirmed so far: NTPC, GAIL, POWERGRID, Coal India (mining), NSPCL, NTPC Mining, Grid-India, THDC, NPCIL and DRDO. Write GATE 2027 (6–21 Feb), then apply to each PSU.","अब तक तय: NTPC, GAIL, POWERGRID, कोल इंडिया (माइनिंग), NSPCL, NTPC माइनिंग, ग्रिड-इंडिया, THDC, NPCIL और DRDO। GATE 2027 (6–21 फ़रवरी) दें, फिर हर PSU में आवेदन करें।"],u:"https://careers.ntpc.co.in/",k:"psu gate engineer ntpc gail powergrid coal"},
+{c:"central",st:"",n:"SSC GD Constable 2027",d:["Notification awaited","अधिसूचना का इंतज़ार"],x:["Exam tentatively January–March 2027. For 10th pass: CAPF, SSF and Assam Rifles.","परीक्षा संभावित जनवरी–मार्च 2027। 10वीं पास के लिए: CAPF, SSF और असम राइफल्स।"],u:"https://ssc.gov.in/",k:"ssc police 10th"},
+{c:"central",st:"",n:"SSC MTS & Havaldar",d:["Notification awaited","अधिसूचना का इंतज़ार"],x:["Dates are still tentative in the SSC calendar.","SSC कैलेंडर में तारीखें अभी संभावित हैं।"],u:"https://ssc.gov.in/",k:"ssc 10th"},
+{c:"central",st:"",n:"CTET (teacher eligibility) 2027",d:["Notification awaited","अधिसूचना का इंतज़ार"],x:["Needed to teach classes 1–8 in central government schools such as KVS and NVS.","KVS, NVS जैसे केंद्रीय स्कूलों में कक्षा 1–8 पढ़ाने के लिए ज़रूरी।"],u:"https://ctet.nic.in/",k:"teacher teaching cbse"},
+{c:"student",st:"",n:"JEE Main 2027 – Session 2",d:["Registration 5 Jan – 3 Feb 2027","पंजीकरण 5 जनवरी – 3 फ़रवरी 2027"],x:["Engineering entrance. Session 2 exam from 2 April 2027.","इंजीनियरिंग प्रवेश परीक्षा। सत्र 2 परीक्षा 2 अप्रैल 2027 से।"],u:"https://jeemain.nta.nic.in/",k:"student entrance engineering nta"}],
+results:[
+{s:"out",c:"central",st:"",n:"RRB Group D (CEN 09/2025) – CBT",d:["Scorecards released; download closed 1 Dec","स्कोरकार्ड जारी; डाउनलोड 1 दिसंबर तक था"],x:["Qualified candidates move to the Physical Efficiency Test (PET). Check your regional RRB site.","सफल उम्मीदवार अब शारीरिक दक्षता परीक्षा (PET) देंगे। अपने क्षेत्रीय RRB की साइट देखें।"],u:"https://www.rrbapply.gov.in/",k:"railway rrb"},
+{s:"out",c:"central",st:"",n:"SSC GD Constable 2026",d:["Result 12 Oct; revised list 23 Oct","रिज़ल्ट 12 अक्टूबर; संशोधित सूची 23 अक्टूबर"],x:["Marks out 3 Nov. PET/PST is running in November–December.","अंक 3 नवंबर को जारी। PET/PST नवंबर–दिसंबर में।"],u:"https://ssc.gov.in/",k:"ssc police"},
+{s:"out",c:"central",st:"",n:"UPSC CDS (I) 2026 – final",d:["Out 2 Nov 2026","2 नवंबर 2026 को जारी"],x:["243 candidates qualified for IMA, INA and AFA.","243 उम्मीदवार IMA, INA और AFA के लिए चुने गए।"],u:"https://upsc.gov.in/",k:"upsc defence"},
+{s:"out",c:"central",st:"",n:"UPSC CDS (II) 2026 – written",d:["Out 19 Oct 2026","19 अक्टूबर 2026 को जारी"],x:["8,956 candidates qualified for the SSB interview.","8,956 उम्मीदवार SSB इंटरव्यू के लिए सफल।"],u:"https://upsc.gov.in/",k:"upsc defence"},
+{s:"out",c:"central",st:"",n:"UPSC NDA (II) 2026 – written",d:["Out 9 Oct 2026","9 अक्टूबर 2026 को जारी"],x:["Qualified candidates go to the SSB interview.","सफल उम्मीदवार SSB इंटरव्यू देंगे।"],u:"https://upsc.gov.in/",k:"upsc defence"},
+{s:"out",c:"central",st:"",n:"IBPS PO 2026 – Mains",d:["Result out","रिज़ल्ट जारी"],x:["Interviews from 8 December 2026.","इंटरव्यू 8 दिसंबर 2026 से।"],u:"https://www.ibps.in/",k:"bank ibps"},
+{s:"soon",c:"central",st:"",n:"IBPS Clerk 2026 – Prelims",d:["Expected early December","दिसंबर की शुरुआत में संभावित"],x:["Mains exam is on 27 December 2026.","मेन्स परीक्षा 27 दिसंबर 2026 को।"],u:"https://www.ibps.in/",k:"bank ibps"},
+{s:"soon",c:"central",st:"",n:"SBI PO 2026 – final",d:["Expected December 2026","दिसंबर 2026 में संभावित"],x:["Mains result came on 14 Oct; interviews started 1 Dec.","मेन्स रिज़ल्ट 14 अक्टूबर को; इंटरव्यू 1 दिसंबर से शुरू।"],u:"https://sbi.bank.in/web/careers",k:"bank sbi"},
+{s:"soon",c:"central",st:"",n:"SBI Clerk 2026 – Mains",d:["Expected December 2026","दिसंबर 2026 में संभावित"],x:["Mains exam was held on 26–27 November.","मेन्स परीक्षा 26–27 नवंबर को हुई थी।"],u:"https://sbi.bank.in/web/careers",k:"bank sbi"},
+{s:"out",c:"state",st:"BR",n:"Bihar Police Special Branch Constable",d:["Final list 9 Oct 2026","अंतिम सूची 9 अक्टूबर 2026"],x:["Document verification notices followed in October.","अक्टूबर में दस्तावेज़ सत्यापन की सूचनाएँ आईं।"],u:"https://csbc.bihar.gov.in/",k:"bihar police state"}],
+admit:[
+{s:"out",c:"central",st:"",n:"SSC CHSL 2026 – Tier 1",d:["Out phase-wise; exams 3–31 Dec","चरणों में जारी; परीक्षा 3–31 दिसंबर"],x:["Each admit card comes about 3 days before your exam date. The 14 Dec card is due around 11 Dec.","हर एडमिट कार्ड परीक्षा से करीब 3 दिन पहले आता है। 14 दिसंबर वाला करीब 11 दिसंबर को।"],u:"https://ssc.gov.in/",k:"ssc 12th"},
+{s:"out",c:"state",st:"UP",n:"UPPSC PCS Prelims 2026",d:["Out 1 Dec; exam 6 Dec","1 दिसंबर को जारी; परीक्षा 6 दिसंबर"],x:["Download with your OTR number until 6 December.","OTR नंबर से 6 दिसंबर तक डाउनलोड करें।"],u:"https://uppsc.up.nic.in/",k:"uppsc state psc up"},
+{s:"soon",c:"central",st:"",n:"UGC NET December 2026",d:["Due 7 Dec; exams 14–18 & 21 Dec","7 दिसंबर को; परीक्षा 14–18 और 21 दिसंबर"],x:["City slip already out. For JRF and assistant professor eligibility.","सिटी स्लिप जारी। JRF और असिस्टेंट प्रोफ़ेसर पात्रता के लिए।"],u:"https://ugcnet.nta.ac.in/",k:"nta teaching net"},
+{s:"soon",c:"central",st:"",n:"IBPS Clerk 2026 – Mains",d:["Expected 2nd week of Dec; exam 27 Dec","दिसंबर के दूसरे हफ़्ते; परीक्षा 27 दिसंबर"],x:["Only for candidates who clear the prelims.","सिर्फ़ प्रीलिम्स पास करने वालों के लिए।"],u:"https://www.ibps.in/",k:"bank ibps"},
+{s:"soon",c:"central",st:"",n:"IBPS PO 2026 – Interview",d:["Interviews from 8 Dec","इंटरव्यू 8 दिसंबर से"],x:["Call letters come 10–12 days before your interview date.","कॉल लेटर इंटरव्यू से 10–12 दिन पहले आता है।"],u:"https://www.ibps.in/",k:"bank ibps"},
+{s:"soon",c:"central",st:"",n:"RRB NTPC Graduate (CEN 06/2026) – CBT 1",d:["City slip 13 Dec; admit card 19 Dec","सिटी स्लिप 13 दिसंबर; एडमिट कार्ड 19 दिसंबर"],x:["Exam tentatively from 23 December 2026.","परीक्षा संभावित 23 दिसंबर 2026 से।"],u:"https://www.rrbapply.gov.in/",k:"railway rrb ntpc"},
+{s:"out",c:"central",st:"",n:"SSC GD Constable – PET/PST",d:["Out 12 Nov; tests Nov–Dec","12 नवंबर को जारी; टेस्ट नवंबर–दिसंबर"],x:["For candidates who cleared the 2026 written exam.","2026 लिखित परीक्षा पास करने वालों के लिए।"],u:"https://ssc.gov.in/",k:"ssc police"},
+{s:"soon",c:"student",st:"",n:"JEE Main 2027 – Session 1",d:["City slip 30 Dec; admit card 13 Jan 2027","सिटी स्लिप 30 दिसंबर; एडमिट कार्ड 13 जनवरी 2027"],x:["Exam in the last two weeks of January 2027.","परीक्षा जनवरी 2027 के आखिरी दो हफ़्तों में।"],u:"https://jeemain.nta.nic.in/",k:"student entrance nta engineering"},
+{s:"soon",c:"student",st:"",n:"GATE 2027",d:["Expected early January 2027","जनवरी 2027 की शुरुआत में संभावित"],x:["Exams on 6, 7, 13, 14, 20 and 21 February 2027; result 19 March.","परीक्षा 6, 7, 13, 14, 20 और 21 फ़रवरी 2027; रिज़ल्ट 19 मार्च।"],u:"https://goaps.iitm.ac.in/",k:"student gate engineering psu"}]
+};
+const DIR=[["UPSC","https://upsc.gov.in/"],["SSC","https://ssc.gov.in/"],["Railway RRB","https://www.rrbapply.gov.in/"],["IBPS (banks)","https://www.ibps.in/"],["SBI careers","https://sbi.bank.in/web/careers"],["NTA (NET, JEE, NEET, CUET)","https://nta.ac.in/"],["CTET","https://ctet.nic.in/"],["Indian Army","https://joinindianarmy.nic.in/"],["Apprenticeship portal","https://www.apprenticeshipindia.gov.in/"],["NTPC careers","https://careers.ntpc.co.in/"],["GAIL","https://gailonline.com/"],["POWERGRID","https://www.powergrid.in/"],["Coal India","https://www.coalindia.in/"],["ONGC","https://ongcindia.com/"],["IOCL","https://iocl.com/"],["BHEL careers","https://careers.bhel.in/"],["BEL","https://bel-india.in/"],["HAL","https://hal-india.co.in/"],["SAIL","https://sail.co.in/"],["DRDO","https://www.drdo.gov.in/"],["SLPRB Andhra Pradesh","https://slprb.ap.gov.in/"],["OSSC Odisha","https://www.ossc.gov.in/"],["National Career Service","https://www.ncs.gov.in/"],["Employment News","https://www.employmentnews.gov.in/"],["APSC (Assam)","https://apsc.nic.in/"],["SLPRB (Assam Police)","https://slprbassam.in/"],["UPPSC","https://uppsc.up.nic.in/"],["BPSC","https://bpsc.bihar.gov.in/"],["CSBC Bihar Police","https://csbc.bihar.gov.in/"],["MPSC","https://mpsc.gov.in/"],["WBPSC","https://wbpsc.gov.in/"],["TNPSC","https://www.tnpsc.gov.in/"],["RPSC","https://rpsc.rajasthan.gov.in/"],["MPPSC","https://mppsc.mp.gov.in/"],["OPSC","https://www.opsc.gov.in/"],["Kerala PSC","https://www.keralapsc.gov.in/"],["KPSC Karnataka","https://kpsc.kar.nic.in/"],["APPSC","https://psc.ap.gov.in/"],["HPSC","https://hpsc.gov.in/"],["JPSC","https://www.jpsc.gov.in/"],["CGPSC","https://psc.cg.gov.in/"],["GPSC","https://gpsc.gujarat.gov.in/"],["DSSSB (Delhi)","https://dsssb.delhi.gov.in/"]];
+
+const DEF={state:"",age:"30",gender:"",area:"",cat:"",inc:"",tax:"no",work:[],extra:[]};
+let lang="en",filter="all",state=load();
+const $=s=>document.querySelector(s),L=i=>lang=="hi"?1:0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function load(){try{const v=JSON.parse(localStorage.getItem("ssf")||"null");if(v&&typeof v=="object")return Object.assign({},DEF,v)}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem("ssf",JSON.stringify(state));localStorage.setItem("ssfLang",lang)}catch(e){}}
+try{lang=localStorage.getItem("ssfLang")||"en"}catch(e){}
+
+function chips(){
+  document.querySelectorAll(".chips[data-name]").forEach(box=>{
+    const name=box.dataset.name,type=box.dataset.type;
+    box.innerHTML=OPT[name].map(([v,en,hi])=>{
+      const on=type=="radio"?state[name]===v:state[name].includes(v);
+      return `<label><input type="${type}" name="${name}" value="${v}"${on?" checked":""}><span>${esc(lang=="hi"?hi:en)}</span></label>`}).join("");
+  });
+}
+function profile(){
+  const w={},x={};state.work.forEach(k=>w[k]=1);state.extra.forEach(k=>x[k]=1);
+  const age=parseInt(state.age,10);
+  return{st:state.state,age:isNaN(age)?-1:age,gender:state.gender,area:state.area,cat:state.cat,inc:state.inc===""?9:+state.inc,tax:state.tax=="yes",w,x,unorg:!!(w.farmlab||w.unorg||w.vendor||w.artisan)};
+}
+function results(){
+  const p=profile();
+  const c=S.map(s=>({s,r:s.t(p)}));
+  const sl=(SS[p.st]||[]).map(s=>({s,r:s.t?s.t(p):"check",state:1}));
+  return sl.concat(c).filter(o=>o.r).sort((a,b)=>(a.r=="yes"?0:1)-(b.r=="yes"?0:1));
+}
+function stName(code){const s=ST.find(x=>x[0]==code);return s?(lang=="hi"?s[2]:s[1]):""}
+function stateNote(){
+  const t=T[lang],code=state.state,box=$("#stateNote");
+  if(!code){box.innerHTML="";return}
+  const s=ST.find(x=>x[0]==code);
+  if(SS[code])box.innerHTML=`<p class="stateNote">${esc(t.stateHas)} <b>${esc(stName(code))}</b>. ${esc(t.stateWarn)}</p>`;
+  else box.innerHTML=`<p class="stateNote">${esc(t.stateNone)} <a href="https://www.myscheme.gov.in/search" target="_blank" rel="noopener">myscheme.gov.in</a> · <a href="${s[3]}" target="_blank" rel="noopener">${esc(stName(code))}</a></p>`;
+}
+function exCard(e,status){
+  const i=L(),t=T[lang],st=status||e.s;
+  const lab=st=="out"?(lang=="hi"?"जारी":"Out"):st=="open"?(lang=="hi"?"आवेदन चालू":"Apply now"):(lang=="hi"?"जल्द":"Coming");
+  const cl=e.c=="state"?`${t.cstate}${e.st?" · "+stName(e.st):""}${e.st&&e.st==state.state?" · "+t.myState:""}`:t["c"+e.c];
+  return `<li class="ex"><span class="pill ${st}">${esc(lab)}</span><span class="cl">${esc(cl)}</span><h3>${esc(e.n)}</h3><span class="when">${esc(e.d[i])}</span><p>${esc(e.x[i])}</p><a href="${e.u}" target="_blank" rel="noopener">${esc(t.visit)}</a></li>`;
+}
+let liveDate="";
+const qv={jobs:"",results:"",admit:""},cv={jobs:"all",results:"all",admit:"all"};
+const mine=e=>e.st&&e.st==state.state?0:1;
+const hit=(e,q,v)=>(cv[v]=="all"||e.c==cv[v])&&(!q||(e.n+" "+e.k+" "+e.d.join(" ")+" "+e.x.join(" ")).toLowerCase().includes(q));
+function renderExams(){
+  const t=T[lang],none=`<li class="empty">${esc(t.noMatch)}</li>`,sorted=a=>a.slice().sort((x,y)=>(x.s=="out"?0:1)-(y.s=="out"?0:1));
+  const bym=a=>a.slice().sort((x,y)=>mine(x)-mine(y));
+  const o=bym(EX.open).filter(e=>hit(e,qv.jobs,"jobs")),s=bym(EX.soon).filter(e=>hit(e,qv.jobs,"jobs")),r=bym(sorted(EX.results)).filter(e=>hit(e,qv.results,"results")),a=bym(sorted(EX.admit)).filter(e=>hit(e,qv.admit,"admit"));
+  document.querySelectorAll(".catf").forEach(box=>{const v=box.dataset.for;box.innerHTML=["all","central","state","psu","student"].map(k=>`<label><input type="radio" name="cat-${v}" value="${k}"${cv[v]==k?" checked":""}><span>${esc(k=="all"?t.cAll:t["c"+k])}</span></label>`).join("")});
+  $("#g-open").innerHTML=o.length?o.map(e=>exCard(e,"open")).join(""):none;
+  $("#g-soon").innerHTML=s.length?s.map(e=>exCard(e,"soon")).join(""):none;
+  $("#g-results").innerHTML=r.length?r.map(e=>exCard(e)).join(""):none;
+  $("#g-admit").innerHTML=a.length?a.map(e=>exCard(e)).join(""):none;
+  $("#dir").innerHTML=DIR.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("");
+}
+function route(){
+  const v=["schemes","jobs","results","admit"].includes(location.hash.slice(1))?location.hash.slice(1):"schemes";
+  document.querySelectorAll(".view").forEach(el=>el.hidden=el.id!=="v-"+v);
+  document.querySelectorAll("nav.tabsTop a").forEach(a=>{if(a.dataset.v==v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+function render(){
+  const t=T[lang],all=results(),shown=all.filter(o=>filter=="all"||o.r==filter),i=L();
+  $("#n").textContent=all.length;
+  $("#nLabel").textContent=all.length==1?t.nOne:t.nMany;
+  $("#n2").textContent=all.length;$("#n2Label").textContent=t.found;
+  stateNote();
+  $("#list").innerHTML=shown.length?shown.map(({s,r,state:isSt})=>`<li class="entry"><span class="stamp ${r}">${esc(t[r])}</span>${isSt?`<span class="tag">${esc(t.stateTag)}</span>`:""}<h3>${esc(s.n[i])}</h3><p class="ben">${esc(s.b[i])}</p><p class="who">${esc(s.w[i])}</p><a href="${s.u}" target="_blank" rel="noopener">${esc(t.apply)}</a></li>`).join(""):`<li class="empty">${esc(t.empty)}</li>`;
+}
+function texts(){
+  const t=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{if(t[el.dataset.t])el.textContent=t[el.dataset.t]});
+  if(liveDate){const dd=new Date(liveDate+"T00:00:00"),txt=isNaN(dd)?liveDate:dd.toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",{day:"numeric",month:"long",year:"numeric"});document.querySelectorAll('[data-t="stamp"]').forEach(el=>el.textContent=t.stampLive.replace("{d}",txt))}
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang==lang));
+  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t[el.dataset.tp]);
+  const sorted=ST.slice().sort((a,b)=>(lang=="hi"?a[2]:a[1]).localeCompare(lang=="hi"?b[2]:b[1],lang));
+  $("#state").innerHTML=`<option value="">${esc(t.pick)}</option>`+sorted.map(s=>`<option value="${s[0]}"${state.state==s[0]?" selected":""}>${esc(lang=="hi"?s[2]:s[1])}${SS[s[0]]?" ✓":""}</option>`).join("");
+  chips();render();renderExams();
+}
+
+$("#f").addEventListener("change",e=>{
+  const el=e.target,name=el.name;
+  if(el.id=="age")state.age=el.value;
+  else if(el.id=="state")state.state=el.value;
+  else if(el.type=="radio")state[name]=el.value;
+  else if(el.type=="checkbox"){const set=new Set(state[name]);el.checked?set.add(el.value):set.delete(el.value);state[name]=[...set]}
+  save();render();
+});
+$("#age").addEventListener("input",e=>{state.age=e.target.value;save();render()});
+$("#f").addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;save();texts()}));
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+$("#reset").addEventListener("click",()=>{state=JSON.parse(JSON.stringify(DEF));$("#age").value=state.age;save();texts();$("#msg").textContent=""});
+$("#copy").addEventListener("click",async()=>{
+  const t=T[lang],i=L(),txt=t.listHead+"\n"+results().map(({s,r})=>`• ${s.n[i]} (${t[r]}): ${s.b[i]} ${s.u}`).join("\n");
+  try{await navigator.clipboard.writeText(txt);$("#msg").textContent=t.copied}catch(e){$("#msg").textContent=t.copyFail}
+});
+
+$("#see").addEventListener("click",()=>$(".book").scrollIntoView({behavior:"smooth"}));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{$("#bar").classList.toggle("hide",es[0].isIntersecting)});io.observe($(".book"))}
+
+document.querySelectorAll(".catf").forEach(box=>box.addEventListener("change",e=>{cv[box.dataset.for]=e.target.value;renderExams()}));
+document.querySelectorAll(".q").forEach(inp=>inp.addEventListener("input",()=>{qv[inp.dataset.for]=inp.value.trim().toLowerCase();renderExams()}));
+window.addEventListener("hashchange",route);
+
+$("#age").value=state.age;
+texts();route();
+window.__EX=EX;window.__SCHEMES={central:S.map(x=>({n:x.n[0],b:x.b[0],w:x.w[0],u:x.u})),state:Object.fromEntries(Object.entries(SS).map(([k,v])=>[k,v.map(x=>({n:x.n[0],b:x.b[0],w:x.w[0],u:x.u}))]))};
+fetch("data/exams.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+  if(!j||!Array.isArray(j.open))return;
+  EX={open:j.open,soon:j.soon||[],results:j.results||[],admit:j.admit||[]};
+  if(j.updated)liveDate=j.updated;
+  texts();
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
