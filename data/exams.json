@@ -1,17 +1,7 @@
 {
  "updated": "2026-12-03",
  "open": [ 
-       {
-   "id": "test-telegram-1",
-   "c": "central",
-   "n": "TEST – Telegram check",
-   "d": ["Test post, please ignore", "परीक्षण संदेश"],
-   "x": ["Checking that alerts work.", "अलर्ट जाँच।"],
-   "u": "https://india-first.github.io/sarkari-sahayak/",
-   "k": "test",
-   "added": "2026-12-03",
-   "deadline": "2026-12-31"
-  },
+  
   {
    "c": "psu",
    "n": "NLC India – Graduate Executive Trainee",
