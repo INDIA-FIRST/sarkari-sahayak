@@ -1,0 +1,35 @@
+name: Watch scheme pages
+
+on:
+  schedule:
+    - cron: "41 2 * * 1"   # Mondays 08:11 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr tesseract-ocr-hin poppler-utils
+      - run: pip install requests beautifulsoup4 pdfplumber
+      - name: Compare official scheme pages with the app
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python pipeline/watch_schemes.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save page fingerprints
+        run: |
+          git config user.name "sarkari-sahayak-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/scheme_hashes.json
+          git diff --cached --quiet || (git commit -q -m "Scheme page fingerprints" && git push)
