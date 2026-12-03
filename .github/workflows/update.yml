@@ -1,0 +1,85 @@
+name: Check for new notices
+
+on:
+  schedule:
+    - cron: "17 0,6,12 * * *"   # 05:47, 11:47 and 17:47 IST
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: "First run: mark current links as seen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: notice-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - name: Install OCR tools (free, for scanned PDFs)
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr tesseract-ocr-hin poppler-utils
+      - run: pip install -r pipeline/requirements.txt
+      - name: Install headless browser (for pages built with JavaScript)
+        run: python -m playwright install --with-deps chromium
+
+      - name: Find, read and check new notices
+        id: run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          USE_BROWSER: "1"
+        run: |
+          if [ "${{ inputs.bootstrap }}" = "true" ]; then
+            python pipeline/run.py --bootstrap
+          else
+            python pipeline/run.py
+          fi
+          cat run_summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish verified items straight away
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "sarkari-sahayak-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/exams.json data/seen.json data/health.json data/review.json data/sources.json
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+          else
+            git commit -q -m "Auto update $(date -u +%F)"
+            git push
+            # Pushes made by the workflow token don't start other workflows, so start the deploy directly.
+            if [ "${{ steps.run.outputs.published }}" = "true" ]; then gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"; fi
+          fi
+
+      - name: Prepare approval pull request for unsure items
+        if: steps.run.outputs.review == 'true'
+        run: python pipeline/apply_review.py
+
+      - name: Open or update the approval pull request
+        if: steps.run.outputs.review == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/needs-approval
+          delete-branch: true
+          commit-message: "Items needing approval"
+          title: "Notices that need your check"
+          body-path: pr_body.md
+          add-paths: |
+            data/exams.json
+            data/review.json
