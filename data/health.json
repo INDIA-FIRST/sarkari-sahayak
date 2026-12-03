@@ -1,10 +1,10 @@
 {
  "https://upsc.gov.in/whats-new": {
-  "fails": 2,
+  "fails": 3,
   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.upsc.gov.in/whats-new"
  },
  "https://upsc.gov.in/examinations/active-exams": {
-  "fails": 2,
+  "fails": 3,
   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.upsc.gov.in/examinations/active-exams"
  },
  "https://ssc.gov.in/": {
@@ -15,7 +15,7 @@
  "https://www.ibps.in/": {
   "fails": 0,
   "last_ok": "2026-12-03",
-  "via": "browser"
+  "via": "html"
  },
  "https://sbi.bank.in/web/careers": {
   "fails": 0,
@@ -23,11 +23,11 @@
   "via": "html"
  },
  "https://www.rrbguwahati.gov.in/": {
-  "fails": 2,
+  "fails": 3,
   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.rrbguwahati.gov.in', port=443): Max retries exceeded with url: / (Caus"
  },
  "https://www.rrbcdg.gov.in/": {
-  "fails": 2,
+  "fails": 3,
   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.rrbcdg.gov.in', port=443): Max retries exceeded with url: / (Caused by"
  },
  "https://nta.ac.in/": {
@@ -36,11 +36,11 @@
   "via": "html"
  },
  "https://www.employmentnews.gov.in/": {
-  "fails": 2,
+  "fails": 3,
   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.employmentnews.gov.in', port=443): Max retries exceeded with url: / (C"
  },
  "https://apsc.nic.in/": {
-  "fails": 2,
+  "fails": 3,
   "error": "ConnectTimeout: HTTPSConnectionPool(host='apsc.nic.in', port=443): Max retries exceeded with url: / (Caused by Conne"
  },
  "https://slprbassam.in/": {
@@ -89,15 +89,15 @@
   "via": "html"
  },
  "https://rpsc.rajasthan.gov.in/": {
-  "fails": 2,
+  "fails": 3,
   "error": "ConnectionError: HTTPSConnectionPool(host='rpsc.rajasthan.gov.in', port=443): Max retries exceeded with url: / (Cause"
  },
  "https://slprb.ap.gov.in/": {
-  "fails": 2,
+  "fails": 3,
   "error": "ConnectTimeout: HTTPSConnectionPool(host='slprb.ap.gov.in', port=443): Max retries exceeded with url: / (Caused by C"
  },
  "https://careers.ntpc.co.in/": {
-  "fails": 2,
+  "fails": 3,
   "error": "HTTPError: 403 Client Error: Forbidden for url: https://careers.ntpc.co.in/"
  },
  "https://iocl.com/latest-job-opening": {
@@ -106,25 +106,26 @@
   "via": "browser"
  },
  "https://bel-india.in/": {
-  "fails": 2,
+  "fails": 3,
   "error": "SSLError: HTTPSConnectionPool(host='bel-india.in', port=443): Max retries exceeded with url: / (Caused by SSLE"
  },
  "https://careers.bhel.in/": {
-  "fails": 2,
+  "fails": 3,
   "error": "HTTPError: 403 Client Error: Forbidden for url: https://careers.bhel.in/"
  },
  "https://www.powergrid.in/": {
-  "fails": 1,
+  "fails": 2,
   "last_ok": "2026-12-03",
   "via": "browser",
   "error": "ConnectTimeout: HTTPConnectionPool(host='www.powergrid.in', port=80): Max retries exceeded with url: /hi (Caused by "
  },
  "https://www.coalindia.in/": {
-  "fails": 2,
-  "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.coalindia.in/"
+  "fails": 0,
+  "last_ok": "2026-12-03",
+  "via": "html"
  },
  "https://ongcindia.com/": {
-  "fails": 2,
+  "fails": 3,
   "error": "ReadTimeout: HTTPSConnectionPool(host='ongcindia.com', port=443): Read timed out. (read timeout=25)"
  }
 }
