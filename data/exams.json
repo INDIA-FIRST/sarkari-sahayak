@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-05",
  "open": [
   {
    "c": "psu",
@@ -265,6 +265,24 @@
   }
  ],
  "results": [
+  {
+   "id": "11d0deab080a",
+   "c": "psu",
+   "st": "",
+   "n": "ONGC Geologists and Engineers E1",
+   "d": [
+    "Released 5 Dec 2026",
+    "5 दिसंबर 2026 को जारी"
+   ],
+   "x": [
+    "ONGC has released the list of candidates shortlisted for the Medical Examination for Geologists and Engineers at E1 level, scheduled from 8th December 2026.",
+    "ओएनजीसी ने ई1 स्तर पर भूवैज्ञानिकों और इंजीनियरों के मेडिकल परीक्षण के लिए उम्मीदवारों की सूची जारी की है, जो 8 दिसंबर 2026 से आयोजित है।"
+   ],
+   "u": "https://ongcindia.com/documents/77751/2660534/CandidatesCalled-MedicalExamination26.pdf/d158b084-afa2-29f2-573d-270ac155e467",
+   "k": "ongc ongc",
+   "added": "2026-12-05",
+   "s": "out"
+  },
   {
    "s": "out",
    "c": "central",
