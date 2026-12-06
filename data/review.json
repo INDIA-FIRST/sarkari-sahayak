@@ -23,6 +23,55 @@
     "no verified last date"
    ],
    "added": "2026-12-04"
+  },
+  {
+   "bucket": "open",
+   "item": {
+    "id": "1f107a325f48",
+    "c": "psu",
+    "st": "",
+    "n": "IOCL Retainer Doctor",
+    "d": [
+     "See notice for last date",
+     "अंतिम तिथि सूचना में देखें"
+    ],
+    "x": [
+     "Indian Oil Corporation Limited invites applications from doctors with MBBS or MD qualifications for engagement as a Retainer Doctor in Gurugram.",
+     "इंडियन ऑयल कॉर्पोरेशन लिमिटेड ने गुरुग्राम में रिटेनर डॉक्टर की नियुक्ति के लिए एमबीबीएस/एमडी पास डॉक्टरों से आवेदन आमंत्रित किए हैं।"
+    ],
+    "u": "https://iocl.com/admin/img/UploadedFiles/LatestJobOpening/Files/81d56171a3ef4bf4a0c7a52e522b4d5b.pdf",
+    "k": "indian oil corporation limited mbbs/md (general medicine) iocl jobs",
+    "added": "2026-12-06"
+   },
+   "flags": [
+    "no verified last date"
+   ],
+   "added": "2026-12-06"
+  },
+  {
+   "bucket": "open",
+   "item": {
+    "id": "9b6ff0bf543c",
+    "c": "psu",
+    "st": "",
+    "n": "ONGC Assam Asset Consultant Recruitment",
+    "d": [
+     "Apply by 15 Dec 2026",
+     "15 दिसंबर 2026 तक आवेदन"
+    ],
+    "x": [
+     "ONGC Assam Asset invites applications from retired ONGC personnel for 20 Associate and Junior Consultant posts on a contract basis.",
+     "ओएनजीसी असम एसेट ने सेवानिवृत्त ओएनजीसी कर्मियों से अनुबंध के आधार पर 20 एसोसिएट और जूनियर कंसल्टेंट पदों के लिए आवेदन आमंत्रित किए हैं।"
+    ],
+    "u": "https://ongcindia.com/documents/77751/2660534/RevisedAdvetisementFormat_201126.pdf/e02203a1-6b24-2f59-116c-f15e2f397f75",
+    "k": "oil and natural gas corporation limited ongc",
+    "added": "2026-12-06",
+    "deadline": "2026-12-15"
+   },
+   "flags": [
+    "posts not found word-for-word in notice; removed"
+   ],
+   "added": "2026-12-06"
   }
  ]
 }
