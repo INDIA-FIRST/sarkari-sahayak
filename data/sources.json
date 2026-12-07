@@ -1,33 +1,158 @@
 {
-  "_note": "Official pages the bot watches. c = central | state | psu | student. st = state code for state bodies. Add or remove pages freely. Pages that build their list with JavaScript (like ssc.gov.in) may return nothing; the run log will say so.",
-  "sources": [
-    {"name": "UPSC – What's New", "url": "https://upsc.gov.in/whats-new", "c": "central"},
-    {"name": "UPSC – Active Exams", "url": "https://upsc.gov.in/examinations/active-exams", "c": "central"},
-    {"name": "SSC", "url": "https://ssc.gov.in/", "c": "central"},
-    {"name": "IBPS", "url": "https://www.ibps.in/", "c": "central"},
-    {"name": "SBI Careers", "url": "https://sbi.bank.in/web/careers", "c": "central"},
-    {"name": "RRB Guwahati", "url": "https://www.rrbguwahati.gov.in/", "c": "central"},
-    {"name": "RRB Chandigarh", "url": "https://www.rrbcdg.gov.in/", "c": "central"},
-    {"name": "NTA", "url": "https://nta.ac.in/", "c": "student"},
-    {"name": "Employment News", "url": "https://www.employmentnews.gov.in/", "c": "central"},
-    {"name": "APSC (Assam)", "url": "https://apsc.nic.in/", "c": "state", "st": "AS"},
-    {"name": "SLPRB Assam Police", "url": "https://slprbassam.in/", "c": "state", "st": "AS"},
-    {"name": "UPPSC", "url": "https://uppsc.up.nic.in/", "c": "state", "st": "UP"},
-    {"name": "BPSC", "url": "https://bpsc.bihar.gov.in/", "c": "state", "st": "BR"},
-    {"name": "CSBC Bihar Police", "url": "https://csbc.bihar.gov.in/", "c": "state", "st": "BR"},
-    {"name": "MPSC", "url": "https://mpsc.gov.in/", "c": "state", "st": "MH"},
-    {"name": "OPSC", "url": "https://www.opsc.gov.in/", "c": "state", "st": "OD"},
-    {"name": "OSSC", "url": "https://www.ossc.gov.in/", "c": "state", "st": "OD"},
-    {"name": "Kerala PSC", "url": "https://www.keralapsc.gov.in/", "c": "state", "st": "KL"},
-    {"name": "TNPSC", "url": "https://www.tnpsc.gov.in/", "c": "state", "st": "TN"},
-    {"name": "RPSC", "url": "https://rpsc.rajasthan.gov.in/", "c": "state", "st": "RJ"},
-    {"name": "SLPRB Andhra Pradesh", "url": "https://slprb.ap.gov.in/", "c": "state", "st": "AP"},
-    {"name": "NTPC Careers", "url": "https://careers.ntpc.co.in/", "c": "psu"},
-    {"name": "IOCL Jobs", "url": "https://iocl.com/latest-job-opening", "c": "psu"},
-    {"name": "BEL", "url": "https://bel-india.in/", "c": "psu"},
-    {"name": "BHEL Careers", "url": "https://careers.bhel.in/", "c": "psu"},
-    {"name": "POWERGRID", "url": "https://www.powergrid.in/", "c": "psu"},
-    {"name": "Coal India", "url": "https://www.coalindia.in/", "c": "psu"},
-    {"name": "ONGC", "url": "https://ongcindia.com/", "c": "psu"}
-  ]
+ "_note": "Official pages the bot watches. c = central | state | psu | student. st = state code for state bodies. Add or remove pages freely. Pages that build their list with JavaScript (like ssc.gov.in) may return nothing; the run log will say so.",
+ "sources": [
+  {
+   "name": "UPSC – What's New",
+   "url": "https://upsc.gov.in/whats-new",
+   "c": "central"
+  },
+  {
+   "name": "UPSC – Active Exams",
+   "url": "https://upsc.gov.in/examinations/active-exams",
+   "c": "central"
+  },
+  {
+   "name": "SSC",
+   "url": "https://ssc.gov.in/",
+   "c": "central"
+  },
+  {
+   "name": "IBPS",
+   "url": "https://www.ibps.in/",
+   "c": "central"
+  },
+  {
+   "name": "SBI Careers",
+   "url": "https://sbi.bank.in/web/careers",
+   "c": "central"
+  },
+  {
+   "name": "RRB Guwahati",
+   "url": "https://www.rrbguwahati.gov.in/",
+   "c": "central"
+  },
+  {
+   "name": "RRB Chandigarh",
+   "url": "https://www.rrbcdg.gov.in/",
+   "c": "central"
+  },
+  {
+   "name": "NTA",
+   "url": "https://nta.ac.in/",
+   "c": "student"
+  },
+  {
+   "name": "Employment News",
+   "url": "https://www.employmentnews.gov.in/",
+   "c": "central"
+  },
+  {
+   "name": "APSC (Assam)",
+   "url": "https://apsc.nic.in/",
+   "c": "state",
+   "st": "AS"
+  },
+  {
+   "name": "SLPRB Assam Police",
+   "url": "https://slprbassam.in/",
+   "c": "state",
+   "st": "AS"
+  },
+  {
+   "name": "UPPSC",
+   "url": "https://uppsc.up.nic.in/",
+   "c": "state",
+   "st": "UP"
+  },
+  {
+   "name": "BPSC",
+   "url": "https://bpsc.bihar.gov.in/",
+   "c": "state",
+   "st": "BR"
+  },
+  {
+   "name": "CSBC Bihar Police",
+   "url": "https://csbc.bihar.gov.in/",
+   "c": "state",
+   "st": "BR"
+  },
+  {
+   "name": "MPSC",
+   "url": "https://mpsc.gov.in/",
+   "c": "state",
+   "st": "MH"
+  },
+  {
+   "name": "OPSC",
+   "url": "https://www.opsc.gov.in/",
+   "c": "state",
+   "st": "OD"
+  },
+  {
+   "name": "OSSC",
+   "url": "https://www.ossc.gov.in/",
+   "c": "state",
+   "st": "OD"
+  },
+  {
+   "name": "Kerala PSC",
+   "url": "https://www.keralapsc.gov.in/",
+   "c": "state",
+   "st": "KL"
+  },
+  {
+   "name": "TNPSC",
+   "url": "https://www.tnpsc.gov.in/",
+   "c": "state",
+   "st": "TN"
+  },
+  {
+   "name": "RPSC",
+   "url": "https://rpsc.rajasthan.gov.in/",
+   "c": "state",
+   "st": "RJ"
+  },
+  {
+   "name": "SLPRB Andhra Pradesh",
+   "url": "https://slprb.ap.gov.in/",
+   "c": "state",
+   "st": "AP"
+  },
+  {
+   "name": "NTPC Careers",
+   "url": "https://careers.ntpc.co.in/",
+   "c": "psu"
+  },
+  {
+   "name": "IOCL Jobs",
+   "url": "https://iocl.com/latest-job-opening",
+   "c": "psu"
+  },
+  {
+   "name": "BEL",
+   "url": "https://bel-india.in/",
+   "c": "psu"
+  },
+  {
+   "name": "BHEL Careers",
+   "url": "https://careers.bhel.in/",
+   "c": "psu"
+  },
+  {
+   "name": "POWERGRID",
+   "url": "https://www.powergrid.in/hi/meetingsnotices",
+   "c": "psu",
+   "orig_url": "https://www.powergrid.in/"
+  },
+  {
+   "name": "Coal India",
+   "url": "https://www.coalindia.in/",
+   "c": "psu"
+  },
+  {
+   "name": "ONGC",
+   "url": "https://ongcindia.com/",
+   "c": "psu"
+  }
+ ]
 }
