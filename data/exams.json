@@ -1,6 +1,78 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-09",
  "open": [
+  {
+   "id": "dae2c70b1332",
+   "c": "central",
+   "st": "",
+   "n": "RBI Grade A Officers",
+   "d": [
+    "Apply by 24 Dec 2026",
+    "24 दिसंबर 2026 तक आवेदन"
+   ],
+   "x": [
+    "RBI invites online applications for recruitment to the post of Officers in Grade 'A' (General) for Panel Year 2026.",
+    "आरबीआई ने पैनल वर्ष 2026 के लिए ग्रेड 'ए' (जनरल) में अधिकारियों की भर्ती हेतु ऑनलाइन आवेदन आमंत्रित किए हैं।"
+   ],
+   "u": "https://ibpsreg.ibps.in/rbiocsgaug26/",
+   "k": "reserve bank of india ibps",
+   "added": "2026-12-09",
+   "deadline": "2026-12-24"
+  },
+  {
+   "id": "d009ab7fd40e",
+   "c": "central",
+   "st": "",
+   "n": "DPA AEE and ATM Recruitment",
+   "d": [
+    "Apply by 4 Jan 2027",
+    "4 जनवरी 2027 तक आवेदन"
+   ],
+   "x": [
+    "DPA has invited online applications for Assistant Executive Engineer and Assistant Traffic Manager Gr-I posts until January 4, 2027.",
+    "डीपीए ने सहायक कार्यकारी अभियंता और सहायक यातायात प्रबंधक ग्रेड-I पदों के लिए 4 जनवरी 2027 तक ऑनलाइन आवेदन आमंत्रित किए हैं।"
+   ],
+   "u": "https://ibpsreg.ibps.in/dpaaaesep26/",
+   "k": "dpa ibps",
+   "added": "2026-12-09",
+   "deadline": "2027-01-04"
+  },
+  {
+   "id": "b2bf08c5c71e",
+   "c": "central",
+   "st": "",
+   "n": "IPPB Cyber Security Experts",
+   "d": [
+    "Apply by 25 Dec 2026",
+    "25 दिसंबर 2026 तक आवेदन"
+   ],
+   "x": [
+    "IPPB invites online applications for Cyber Security Experts on a contract basis until December 25, 2026.",
+    "आईपीपीबी ने 25 दिसंबर 2026 तक अनुबंध के आधार पर साइबर सुरक्षा विशेषज्ञों के लिए ऑनलाइन आवेदन आमंत्रित किए हैं।"
+   ],
+   "u": "https://ibpsreg.ibps.in/ippbcsenov26/",
+   "k": "ippb ibps",
+   "added": "2026-12-09",
+   "deadline": "2026-12-25"
+  },
+  {
+   "id": "d3a4b070c744",
+   "c": "central",
+   "st": "",
+   "n": "RCF Recruitment of Various Posts",
+   "d": [
+    "Apply by 21 Dec 2026",
+    "21 दिसंबर 2026 तक आवेदन"
+   ],
+   "x": [
+    "Online registration is open for the recruitment of various posts at RCF until December 21, 2026.",
+    "आरसीएफ में विभिन्न पदों की भर्ती के लिए ऑनलाइन पंजीकरण 21 दिसंबर 2026 तक खुला है।"
+   ],
+   "u": "https://ibpsreg.ibps.in/rcfvpjul26/",
+   "k": "rcf ibps",
+   "added": "2026-12-09",
+   "deadline": "2026-12-21"
+  },
   {
    "id": "482e511a8762",
    "c": "psu",
@@ -449,6 +521,78 @@
   }
  ],
  "admit": [
+  {
+   "id": "442b582e36af",
+   "c": "state",
+   "st": "BR",
+   "n": "BPSC 71st Combined Main Exam",
+   "d": [
+    "Admit card released; exam 10 Dec 2026",
+    "एडमिट कार्ड जारी; परीक्षा 10 दिसंबर 2026"
+   ],
+   "x": [
+    "BPSC has announced the disability test schedule from 10 to 23 December 2026 for qualified PwD candidates of the Integrated 71st Combined Main Examination.",
+    "बीपीएससी ने एकीकृत 71वीं संयुक्त मुख्य परीक्षा में सफल दिव्यांग अभ्यर्थियों के लिए 10 से 23 दिसंबर 2026 तक दिव्यांगता जांच की तिथि घोषित की है।"
+   ],
+   "u": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-Disability-Test-of-Disabled-VI-DD-OH-Candidates_BPSC-20261207-jb7oeg.pdf",
+   "k": "bihar public service commission bpsc",
+   "added": "2026-12-09",
+   "s": "out"
+  },
+  {
+   "id": "9ccfc99596c9",
+   "c": "state",
+   "st": "UP",
+   "n": "UPPSC Inspector of Drugs (Screening) Exam 2025",
+   "d": [
+    "Admit card released",
+    "एडमिट कार्ड जारी"
+   ],
+   "x": [
+    "UPPSC has released a notice regarding the district information slip and admit card for the Inspector of Drugs (Screening) Exam 2025.",
+    "UPPSC ने इंस्पेक्टर ऑफ ड्रग्स (स्क्रीनिंग) परीक्षा 2025 के लिए जिला सूचना पर्ची और प्रवेश पत्र संबंधी नोटिस जारी किया है।"
+   ],
+   "u": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagldjThZjoT+RofQbbMEYPWR",
+   "k": "uppsc uppsc",
+   "added": "2026-12-09",
+   "s": "out"
+  },
+  {
+   "id": "84722017668c",
+   "c": "state",
+   "st": "UP",
+   "n": "UPPSC Assistant Architect Screening Exam 2024",
+   "d": [
+    "Admit card released",
+    "एडमिट कार्ड जारी"
+   ],
+   "x": [
+    "UPPSC has released the district information slip and admit card notice for the Assistant Architect (Public Works Department) Screening Exam 2024.",
+    "यूपीपीएससी ने सहायक वास्तुकार (लोक निर्माण विभाग) स्क्रीनिंग परीक्षा 2024 के लिए जिला सूचना पर्ची और प्रवेश पत्र की सूचना जारी की है।"
+   ],
+   "u": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagldjThZjoT+Rp+wwdWl3whS",
+   "k": "uppsc uppsc",
+   "added": "2026-12-09",
+   "s": "out"
+  },
+  {
+   "id": "a92dc2f24736",
+   "c": "state",
+   "st": "UP",
+   "n": "UPPSC Chikitsa Adhikari (Unani) Exam 2025 Admit Card",
+   "d": [
+    "Admit card released",
+    "एडमिट कार्ड जारी"
+   ],
+   "x": [
+    "UPPSC has released a notice regarding the district information slip and admit card for the Chikitsa Adhikari (Unani) Screening Exam 2025.",
+    "यूपीपीएससी ने चिकित्सा अधिकारी (यूनानी) स्क्रीनिंग परीक्षा 2025 के जिला सूचना पर्ची और प्रवेश पत्र के संबंध में नोटिस जारी किया है।"
+   ],
+   "u": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdTeT9v1zN0K2",
+   "k": "uttar pradesh public service commission uppsc",
+   "added": "2026-12-09",
+   "s": "out"
+  },
   {
    "s": "out",
    "c": "central",
