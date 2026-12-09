@@ -72,6 +72,31 @@
     "posts not found word-for-word in notice; removed"
    ],
    "added": "2026-12-06"
+  },
+  {
+   "bucket": "open",
+   "item": {
+    "id": "f80a189277ec",
+    "c": "state",
+    "st": "BR",
+    "n": "BPSC Exploration & Excavation Officer / Conservation Officer",
+    "d": [
+     "Apply by 22 Jan 2027",
+     "22 जनवरी 2027 तक आवेदन"
+    ],
+    "x": [
+     "BPSC invites online applications for 2 posts of Exploration & Excavation Officer and Conservation Officer under the Art & Culture Department till 22 January 2027.",
+     "बीपीएससी ने कला एवं संस्कृति विभाग के तहत अन्वेषण एवं उत्खनन पदाधिकारी और संरक्षण पदाधिकारी के 2 पदों के लिए 22 जनवरी 2027 तक ऑनलाइन आवेदन आमंत्रित किए हैं।"
+    ],
+    "u": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-272026-Exploration-Excavation-Officer-Art-Culture-Dept_BPSC-20261207-k1n7fl.pdf",
+    "k": "bihar public service commission bpsc",
+    "added": "2026-12-09",
+    "deadline": "2027-01-22"
+   },
+   "flags": [
+    "posts not found word-for-word in notice; removed"
+   ],
+   "added": "2026-12-09"
   }
  ]
 }
