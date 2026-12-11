@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "open": [
   {
    "id": "dae2c70b1332",
@@ -504,6 +504,24 @@
   }
  ],
  "admit": [
+  {
+   "id": "98592974a912",
+   "c": "state",
+   "st": "UP",
+   "n": "UPPSC Medical Officer Community Health Admit Card / Exam District Slip",
+   "d": [
+    "Admit card released",
+    "एडमिट कार्ड जारी"
+   ],
+   "x": [
+    "UPPSC has released the exam district information slip and admit card notice for Medical Officer Community Health (Ayurvedic and Unani) Screening Exam.",
+    "यूपीपीएससी ने मेडिकल ऑफिसर कम्युनिटी हेल्थ (आयुर्वेदिक और यूनानी) स्क्रीनिंग परीक्षा के लिए परीक्षा जिला पर्ची व प्रवेश पत्र संबंधी नोटिस जारी किया है।"
+   ],
+   "u": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdYJzrHu4vNjy",
+   "k": "uttar pradesh public service commission uppsc",
+   "added": "2026-12-11",
+   "s": "out"
+  },
   {
    "id": "e60568e51080",
    "c": "state",
