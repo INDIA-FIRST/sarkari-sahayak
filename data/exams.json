@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "open": [
   {
    "id": "dae2c70b1332",
@@ -504,6 +504,42 @@
   }
  ],
  "admit": [
+  {
+   "id": "dfc728dba58b",
+   "c": "state",
+   "st": "UP",
+   "n": "UPPSC Chikitsa Adhikari (Ayurved) 2025",
+   "d": [
+    "Admit card released",
+    "एडमिट कार्ड जारी"
+   ],
+   "x": [
+    "UPPSC has released the exam district information slip and admit card notice for the Chikitsa Adhikari (Ayurved) Screening Exam 2025.",
+    "यूपीपीएससी ने चिकित्सा अधिकारी (आयुर्वेद) स्क्रीनिंग परीक्षा 2025 के लिए परीक्षा जिला सूचना पर्ची और प्रवेश पत्र संबंधी नोटिस जारी किया है।"
+   ],
+   "u": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdSKBHxcde6Zz",
+   "k": "uttar pradesh public service commission uppsc",
+   "added": "2026-12-12",
+   "s": "out"
+  },
+  {
+   "id": "6e540ba34dcc",
+   "c": "state",
+   "st": "UP",
+   "n": "UPPSC Chikitsa Adhikari Screening Exam 2025",
+   "d": [
+    "Admit card released",
+    "एडमिट कार्ड जारी"
+   ],
+   "x": [
+    "UPPSC has released the exam district information slip and admit card for the Chikitsa Adhikari (Ayurved) Screening Exam 2025 under Advt. No. D-6/E-1/2026.",
+    "यूपीपीएससी ने विज्ञापन संख्या D-6/E-1/2026 के तहत चिकित्सा अधिकारी (आयुर्वेद) स्क्रीनिंग परीक्षा 2025 के लिए परीक्षा जिला सूचना पर्ची और एडमिट कार्ड जारी कर दिया है।"
+   ],
+   "u": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagl8gTp44jEYdT0mxBhStGXU",
+   "k": "uppsc uppsc",
+   "added": "2026-12-12",
+   "s": "out"
+  },
   {
    "id": "f1ba7b3bc1d4",
    "c": "state",
