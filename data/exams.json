@@ -416,6 +416,24 @@
  ],
  "admit": [
   {
+   "id": "ae9757b2e5cc",
+   "c": "state",
+   "st": "OD",
+   "n": "OPSC Lecturer in Government College of Physical Education",
+   "d": [
+    "Admit card released; exam 3 Jan 2027",
+    "एडमिट कार्ड जारी; परीक्षा 3 जनवरी 2027"
+   ],
+   "x": [
+    "The written examination for Lecturer in Government College of Physical Education will be held on January 3 and 4, 2027, with admit cards available from December 30, 2026.",
+    "गवर्नमेंट कॉलेज ऑफ फिजिकल एजुकेशन में लेक्चरर पद की लिखित परीक्षा 3 और 4 जनवरी 2027 को आयोजित होगी, जिसके प्रवेश पत्र 30 दिसंबर 2026 से उपलब्ध होंगे।"
+   ],
+   "u": "https://opsc.gov.in/wp-content/uploads/2026/12/122627_Lect_Phy_Edn_Prog_Written.pdf",
+   "k": "public service commission opsc",
+   "added": "2026-12-23",
+   "s": "out"
+  },
+  {
    "id": "ae1bf4478f3b",
    "c": "central",
    "st": "",
