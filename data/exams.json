@@ -1,6 +1,60 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-31",
  "open": [
+  {
+   "id": "434aad88bb64",
+   "c": "central",
+   "st": "",
+   "n": "UIICL Assistant Recruitment",
+   "d": [
+    "Apply by 14 Jan 2027",
+    "14 जनवरी 2027 तक आवेदन"
+   ],
+   "x": [
+    "UIICL invites online applications for the recruitment of Assistants until January 14, 2027.",
+    "UIICL ने 14 जनवरी 2027 तक सहायक पदों पर भर्ती के लिए ऑनलाइन आवेदन आमंत्रित किए हैं।"
+   ],
+   "u": "https://ibpsreg.ibps.in/uiiclajul26/",
+   "k": "uiicl ibps",
+   "added": "2026-12-31",
+   "deadline": "2027-01-14"
+  },
+  {
+   "id": "481dce6e0875",
+   "c": "central",
+   "st": "",
+   "n": "NaBFID Officers (Senior Analyst Grade)",
+   "d": [
+    "Apply by 21 Jan 2027",
+    "21 जनवरी 2027 तक आवेदन"
+   ],
+   "x": [
+    "NaBFID is inviting online applications for Officers (Senior Analyst Grade) on a fixed-term contract basis until January 21, 2027.",
+    "NaBFID ने 21 जनवरी 2027 तक अनुबंध के आधार पर ऑफिसर्स (सीनियर एनालिस्ट ग्रेड) के लिए ऑनलाइन आवेदन आमंत्रित किए हैं।"
+   ],
+   "u": "https://ibpsreg.ibps.in/naboftnov26/",
+   "k": "nabfid ibps",
+   "added": "2026-12-31",
+   "deadline": "2027-01-21"
+  },
+  {
+   "id": "40501adf4244",
+   "c": "central",
+   "st": "",
+   "n": "NaBFID Officers (Senior Analyst Grade)",
+   "d": [
+    "Apply by 21 Jan 2027",
+    "21 जनवरी 2027 तक आवेदन"
+   ],
+   "x": [
+    "NaBFID invites online applications for the recruitment of Officers (Senior Analyst Grade) on a regular basis until January 21, 2027.",
+    "NaBFID ने 21 जनवरी 2027 तक नियमित आधार पर ऑफिसर्स (सीनियर एनालिस्ट ग्रेड) की भर्ती के लिए ऑनलाइन आवेदन आमंत्रित किए हैं।"
+   ],
+   "u": "https://ibpsreg.ibps.in/nabsagnov26/",
+   "k": "nabfid ibps",
+   "added": "2026-12-31",
+   "deadline": "2027-01-21"
+  },
   {
    "id": "265e5ba5c630",
    "c": "central",
@@ -233,6 +287,42 @@
   }
  ],
  "results": [
+  {
+   "id": "082e412316da",
+   "c": "state",
+   "st": "UP",
+   "n": "UPPSC Assistant Professor Emergency Medicine",
+   "d": [
+    "Released 31 Dec 2026",
+    "31 दिसंबर 2026 को जारी"
+   ],
+   "x": [
+    "UPPSC has released the result for Assistant Professor Emergency Medicine under Advertisement No. D-1/E-1/2026.",
+    "यूपीपीएससी ने विज्ञापन संख्या D-1/E-1/2026 के तहत असिस्टेंट प्रोफेसर इमरजेंसी मेडिसिन का परिणाम जारी कर दिया है।"
+   ],
+   "u": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagn3Lnqaz4gdqx9TZEVjD3pj",
+   "k": "uppsc uppsc",
+   "added": "2026-12-31",
+   "s": "out"
+  },
+  {
+   "id": "132825d9daaf",
+   "c": "state",
+   "st": "UP",
+   "n": "UPPSC Assistant Professor Anesthesiology",
+   "d": [
+    "Released 31 Dec 2026",
+    "31 दिसंबर 2026 को जारी"
+   ],
+   "x": [
+    "UPPSC has released the result for Assistant Professor Anesthesiology under Advt. No. D-1/E-1/2026 for Medical Education Department U.P. (Allopathy).",
+    "यूपीपीएससी ने चिकित्सा शिक्षा विभाग (एलोपैथी) में सहायक प्रोफेसर एनेस्थिसियोलॉजी पद का परिणाम जारी कर दिया है।"
+   ],
+   "u": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagl8gTp44jEYdVM8EvZkNeAb",
+   "k": "uppsc uppsc",
+   "added": "2026-12-31",
+   "s": "out"
+  },
   {
    "id": "3c6d79ddd38c",
    "c": "state",
