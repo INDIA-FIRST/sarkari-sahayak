@@ -560,6 +560,24 @@
  ],
  "admit": [
   {
+   "id": "e81a14138fec",
+   "c": "state",
+   "st": "OD",
+   "n": "Assistant Executive Engineer (Civil) Document Verification",
+   "d": [
+    "Admit card released; exam 15 Dec 2026",
+    "एडमिट कार्ड जारी; परीक्षा 15 दिसंबर 2026"
+   ],
+   "x": [
+    "Candidates who missed the document verification for Assistant Executive Engineer (Civil) due to Odisha Bandh can attend on 15.12.2026.",
+    "सहायक कार्यकारी अभियंता (सिविल) के लिए ओडिशा बंद के कारण छूटे अभ्यर्थी 15.12.2026 को दस्तावेज़ सत्यापन में शामिल हो सकते हैं।"
+   ],
+   "u": "https://opsc.gov.in/wp-content/uploads/2026/12/132627_AEE_Civil_DocVeri_Notice.pdf",
+   "k": "public service commission kataka opsc",
+   "added": "2027-01-01",
+   "s": "out"
+  },
+  {
    "id": "ae9757b2e5cc",
    "c": "state",
    "st": "OD",
