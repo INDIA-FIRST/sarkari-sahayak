@@ -1,6 +1,42 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "open": [
+  {
+   "id": "bf5a8344c929",
+   "c": "state",
+   "st": "OD",
+   "n": "Odisha Civil Services 2026",
+   "d": [
+    "Apply by 10 Feb 2027 · 187 posts",
+    "10 फ़रवरी 2027 तक आवेदन · 187 पद"
+   ],
+   "x": [
+    "OPSC invites online applications from graduates for 187 vacancies in Group-A and Group-B posts through the Odisha Civil Services Examination 2026.",
+    "ओपीएससी ने ओडिशा सिविल सेवा परीक्षा 2026 के माध्यम से ग्रुप-ए और ग्रुप-बी के 187 पदों पर भर्ती के लिए आवेदन आमंत्रित किए हैं।"
+   ],
+   "u": "https://opsc.gov.in/wp-content/uploads/2026/12/172627_OCS26_Advt.pdf",
+   "k": "odisha public service commission bachelor's degree opsc",
+   "added": "2027-01-01",
+   "deadline": "2027-02-10"
+  },
+  {
+   "id": "cb7868d796f4",
+   "c": "central",
+   "st": "",
+   "n": "IBPS Various Posts",
+   "d": [
+    "Apply by 14 Jan 2027",
+    "14 जनवरी 2027 तक आवेदन"
+   ],
+   "x": [
+    "IBPS invites online applications for recruitment to various posts until January 14, 2027.",
+    "आईबीपीएस ने विभिन्न पदों पर भर्ती के लिए 14 जनवरी 2027 तक ऑनलाइन आवेदन आमंत्रित किए हैं।"
+   ],
+   "u": "https://ibpsreg.ibps.in/ibpsvapdec26/",
+   "k": "ibps ibps",
+   "added": "2027-01-01",
+   "deadline": "2027-01-14"
+  },
   {
    "id": "434aad88bb64",
    "c": "central",
@@ -74,24 +110,6 @@
    "deadline": "2027-01-09"
   },
   {
-   "id": "50b0c02b5f5f",
-   "c": "central",
-   "st": "",
-   "n": "BOM Generalist Officers in Scale II",
-   "d": [
-    "Apply by 31 Dec 2026",
-    "31 दिसंबर 2026 तक आवेदन"
-   ],
-   "x": [
-    "BOM has opened online registration for recruitment of Generalist Officers in Scale II until December 31, 2026.",
-    "बीओएम ने 31 दिसंबर 2026 तक जनरलिस्ट ऑफिसर स्केल II के पदों पर भर्ती के लिए ऑनलाइन आवेदन आमंत्रित किए हैं।"
-   ],
-   "u": "https://ibpsreg.ibps.in/bomgeooct26/",
-   "k": "bom ibps",
-   "added": "2026-12-29",
-   "deadline": "2026-12-31"
-  },
-  {
    "id": "87fe2b28245e",
    "c": "central",
    "st": "",
@@ -162,24 +180,6 @@
    "k": "nsc ibps",
    "added": "2026-12-18",
    "deadline": "2027-01-08"
-  },
-  {
-   "id": "c0607b520eaf",
-   "c": "central",
-   "st": "",
-   "n": "CRNSSBL Junior Officers (Clerical Grade)",
-   "d": [
-    "Apply by 31 Dec 2026",
-    "31 दिसंबर 2026 तक आवेदन"
-   ],
-   "x": [
-    "Online applications are invited for the recruitment of Junior Officers (Clerical Grade) until December 31, 2026.",
-    "जूनियर ऑफिसर (क्लेरिकल ग्रेड) भर्ती के लिए 31 दिसंबर 2026 तक ऑनलाइन आवेदन आमंत्रित किए गए हैं।"
-   ],
-   "u": "https://ibpsreg.ibps.in/crnssbloct26/",
-   "k": "crnssbl ibps",
-   "added": "2026-12-18",
-   "deadline": "2026-12-31"
   },
   {
    "id": "d009ab7fd40e",

@@ -47,6 +47,56 @@
     "no verified last date"
    ],
    "added": "2026-12-29"
+  },
+  {
+   "bucket": "open",
+   "item": {
+    "id": "37163f30094e",
+    "c": "central",
+    "st": "",
+    "n": "IBPS Professor & Deputy Manager",
+    "d": [
+     "See notice for last date",
+     "अंतिम तिथि सूचना में देखें"
+    ],
+    "x": [
+     "IBPS invites online applications for regular posts of Professor and Deputy Manager (AI Application Developer) until January 14, 2027.",
+     "आईबीपीएस ने प्रोफेसर और डिप्टी मैनेजर (एआई एप्लीकेशन डेवलपर) के नियमित पदों के लिए 14 जनवरी 2027 तक ऑनलाइन आवेदन आमंत्रित किए हैं।"
+    ],
+    "u": "https://www.ibps.in/wp-content/uploads/1.ADVERTISEMENT_FOR_PROFESSOR_AND_DM-AI_APPLICATION_DEVELOPER.pdf",
+    "k": "institute of banking personnel selection b.e./b.tech, mca, m.sc. or ph.d. ibps",
+    "added": "2027-01-01"
+   },
+   "flags": [
+    "last_date not found word-for-word in notice; removed",
+    "no verified last date"
+   ],
+   "added": "2027-01-01"
+  },
+  {
+   "bucket": "open",
+   "item": {
+    "id": "71478206a57e",
+    "c": "central",
+    "st": "",
+    "n": "IBPS Executive Secretary & Chief Hindi Officer",
+    "d": [
+     "See notice for last date",
+     "अंतिम तिथि सूचना में देखें"
+    ],
+    "x": [
+     "IBPS invites online applications for Executive Secretary to Director and Chief Hindi Officer posts on a contract basis. The last date to apply is January 14, 2027.",
+     "आईबीपीएस ने अनुबंध के आधार पर कार्यकारी सचिव और मुख्य हिंदी अधिकारी पदों के लिए आवेदन आमंत्रित किए हैं। आवेदन की अंतिम तिथि 14 जनवरी 2027 है।"
+    ],
+    "u": "https://www.ibps.in/wp-content/uploads/ADVERTISEMENT_FOR_EXEC_SECT__CH_HINDI_OFFICER_ON_CONTRACT_2.pdf",
+    "k": "institute of banking personnel selection graduate / post graduate / master's degree ibps",
+    "added": "2027-01-01"
+   },
+   "flags": [
+    "last_date not found word-for-word in notice; removed",
+    "no verified last date"
+   ],
+   "added": "2027-01-01"
   }
  ]
 }
